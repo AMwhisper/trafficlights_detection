@@ -1,0 +1,8 @@
+family,round,n_configs,best,macro_f1,next
+logreg,0,9,logreg|C=0.1|global=64,0.6390497270688369,add input=128
+logreg,1,12,logreg|C=0.1|global=64,0.6390497270688369,"interior, stop"
+knn,0,9,knn|k=15|global=64,0.6172949762443732,add pca=128
+knn,1,12,knn|k=15|global=64,0.6172949762443732,"interior, stop"
+svm,0,4,svm_rbf|C=10.0|global=64,0.6619009594695647,"add C=100.0, pca=128"
+svm,1,9,svm_rbf|C=10.0|global=64,0.6619009594695647,"interior, stop"
+rf,0,4,rf|leaf=1|maxfeat=sqrt|cw=none,0.5944152870540109,"interior, stop"

@@ -161,12 +161,13 @@ PCA study (dimension, global vs. HOG-only PCA) and the generative models: Gaussi
 
 ### `src/experiments/discriminative_models.ipynb`
 
-Logistic regression, k-NN, SVM and random forest, each tuned over a small grid through the shared `run_cv`, then compared with the frozen generative model on the same folds:
+Logistic regression, k-NN, SVM and random forest, each tuned through the shared `run_cv`, then compared with the frozen generative model on the same folds:
 
-1. Grids per family; complete CV outputs are cached in `results/cv_cache/` (keyed by label and a hash of all parameters), out-of-fold posteriors are saved as `results/oof_*.npz`.
-2. Best configuration per family vs. Gaussian RDA (`results/comparison_all_models.csv`), with per-fold macro-F1.
-3. Probability quality (log loss, Brier, reliability). Only logistic regression's posteriors are corrected from balanced to empirical priors: SVC's Platt scaling is already fit to the empirical class frequencies and random forest keeps only part of the class weighting, and the notebook checks this choice against the log loss.
-4. Minimum-risk sweep over the red → green cost (`results/minrisk_sweep_all_models.csv`) and error analysis of the best discriminative model (day/night, box height, agreement with the generative model).
+1. **Grids** per family, extended at the grid edges by a rule fixed before running (section 2.5: an optimum on the edge gets one more value at the grid's own spacing, at most twice). Complete CV outputs are cached in `results/cv_cache/` (keyed by label and a hash of all parameters); out-of-fold posteriors are saved as `results/oof_*.npz`, the extension log as `results/grid_extension_log.csv`.
+2. **Decision rule.** Every configuration is scored, selected and compared by pooled out-of-fold macro-F1 of its **empirical-prior MAP decision**, the decision rule of the generative model and of the minimum-risk analysis. The prior correction is fixed per family: logistic regression's balanced posterior is corrected (p ∝ p_balanced × empirical prior); SVM (Platt scaling is fit to the unweighted labels), k-NN and Gaussian RDA are used as they are; the random-forest family consists of unweighted forests (`class_weight=None`), because how much class weighting reaches a weighted forest's posterior depends on its leaf size.
+3. **Comparison** of the best configuration per family with Gaussian RDA (`results/comparison_all_models.csv`), per-fold macro-F1, and the same posteriors under uniform- vs. empirical-prior MAP (`results/decision_threshold_effect.csv`).
+4. **Probability quality** (log loss, Brier, reliability), with the log-loss evidence for the per-family correction rule.
+5. **Minimum-risk** sweep over the red → green cost (`results/minrisk_sweep_all_models.csv`) and error analysis of the best discriminative model (day/night, box height, agreement with the generative model).
 
 ## Results So Far
 
@@ -187,21 +188,50 @@ Key findings so far:
 - **HOG fixes most shape errors** and also infers color implicitly from lamp position. It also makes results more stable across folds.
 - **Some errors are not recoverable from pixels**, e.g. LED lights captured while off (flicker) and heavily overexposed or color-shifted frames in `dayClip13`.
 
+### Frozen configurations for the test evaluation
+
+Selected on the training clips only (pooled out-of-fold macro-F1 of the empirical-prior MAP decision, see `discriminative_models.ipynb`), before any model has seen the test sequences. They are not changed after the test run.
+
+| Model | Frozen configuration | Posterior used for decisions |
+|---|---|---|
+| Logistic regression | `C=0.1`, `class_weight="balanced"`, `max_iter=5000`; global PCA 64 | prior-corrected: p ∝ p_balanced × empirical prior |
+| k-NN | `k=15`, `weights="distance"`; global PCA 64 | as is |
+| SVM | RBF, `C=10`, `gamma="scale"`, `class_weight="balanced"`, `probability=True`; global PCA 64 | as is (Platt scaling) |
+| Random forest | 300 trees, `min_samples_leaf=1`, `max_features="sqrt"`, `class_weight=None`; no PCA | as is |
+| Gaussian RDA | `covariance_type="rda"`, `rda_lambda=0.9`, empirical priors; global PCA 32 | as is |
+
+All use `StandardScaler` (and PCA where listed) fit inside the training data, `seed=0`, and the 797 features of the data package. Decisions: MAP under the empirical priors; minimum-risk decisions use `make_lisa_loss_matrix()` (red → green cost 20).
+
 ### Model comparison
 
-Best configuration of each family, pooled out-of-fold over the fixed 5 folds (`results/comparison_all_models.csv`, `results/minrisk_sweep_all_models.csv`):
+Pooled out-of-fold over the fixed 5 folds, empirical-prior MAP decisions (`results/comparison_all_models.csv`, `results/minrisk_sweep_all_models.csv`):
 
-| Model | Configuration | Macro-F1 | Fold mean ± std | Color error | Shape error | Red → green | Red → green, min-risk (cost 20) |
-|---|---|---|---|---|---|---|---|
-| Logistic regression | C = 0.01, balanced, global PCA 64 | 0.639 | 0.609 ± 0.099 | 2.0% | 13.0% | 0.77% | 0.06% |
-| k-NN | k = 15, distance-weighted, global PCA 64 | 0.617 | 0.574 ± 0.073 | 1.0% | 10.7% | 0.11% | 0.02% |
-| SVM | RBF, C = 10, balanced, global PCA 64 | 0.662 | **0.632 ± 0.054** | 0.8% | 10.5% | 0.15% | 0.04% |
-| Random forest | 300 trees, min leaf 5, √p features, no PCA | 0.605 | 0.569 ± 0.098 | **0.7%** | 10.2% | 0.34% | 0.00% |
-| Gaussian RDA (generative) | λ = 0.9, global PCA 32, empirical priors | **0.700** | 0.625 ± 0.148 | 1.2% | **8.1%** | **0.11%** | 0.08% |
+| Model | Macro-F1 | Fold mean ± std | Color error | Shape error | Red → green | Red → green, min-risk (cost 20) |
+|---|---|---|---|---|---|---|
+| Logistic regression | 0.639 | 0.603 ± 0.062 | 1.3% | 11.8% | 0.65% | 0.34% |
+| k-NN | 0.617 | 0.574 ± 0.073 | 1.0% | 10.7% | 0.11% | 0.02% |
+| SVM | 0.662 | **0.632 ± 0.054** | 0.8% | 10.5% | 0.15% | 0.04% |
+| Random forest | 0.594 | 0.560 ± 0.091 | **0.6%** | 10.0% | 0.25% | 0.00% |
+| Gaussian RDA (generative) | **0.700** | 0.625 ± 0.148 | 1.2% | **8.1%** | 0.11% | 0.08% |
 
 - Each row is the best of its own grid on the same folds, which is slightly optimistic for every family; the unbiased comparison is the one-time test evaluation.
 - Gaussian RDA has the best pooled macro-F1 and the lowest shape error, but its per-fold macro-F1 varies much more. By fold mean, RDA and the RBF SVM are tied; the gaps between families are smaller than the fold-to-fold spread.
-- The minimum-risk rule with red → green cost 20 lowers the red → green rate of every model at almost no cost in accuracy, except random forest, whose less confident posteriors lose 1.5 points of accuracy at cost 20 and much more at higher costs.
+- The minimum-risk rule with red → green cost 20 lowers the red → green rate of every model at a cost of at most 0.8 points of accuracy (random forest; it loses 5 points at cost 50).
+- Under the empirical-prior decision, the grid extension left every optimum inside its grid. An earlier run of the same extension that used each model's *native* decision (argmax of the balanced posterior for LR and weighted RF) drifted to configurations that shift decisions towards the rare classes (LR `C=0.0001`, weighted RF with leaf 25); that record is kept in `results/grid_extension_log_native_decision.csv` and is the reason all models are compared under one decision rule.
+
+### Decision-threshold effect
+
+The same posteriors decided under uniform priors instead of the empirical priors (`results/decision_threshold_effect.csv`). This changes only the decision thresholds, not the models:
+
+| Model | Macro-F1 (empirical → uniform) | Accuracy | goLeft recall | warningLeft recall |
+|---|---|---|---|---|
+| Logistic regression | 0.639 → 0.631 | 0.869 → 0.848 | 0.28 → 0.53 | 0.25 → 0.32 |
+| k-NN | 0.617 → 0.551 | 0.883 → 0.777 | 0.21 → 0.65 | 0.07 → 0.35 |
+| SVM | 0.662 → 0.647 | 0.888 → 0.857 | 0.31 → 0.64 | 0.20 → 0.47 |
+| Random forest | 0.594 → 0.511 | 0.894 → 0.629 | 0.07 → 0.63 | 0.00 → 0.52 |
+| Gaussian RDA | 0.700 → 0.674 | 0.907 → 0.871 | 0.54 → 0.71 | 0.32 → 0.45 |
+
+Uniform priors raise the recall of the rare arrow classes for every model, but for these five configurations they lower macro-F1 and accuracy, by an amount that depends on the model. It is a decision-threshold effect, reported separately and not used for model selection.
 
 The test features have been extracted (`test_features.ipynb`), but no model has been evaluated on the test sequences yet.
 
@@ -213,7 +243,7 @@ The test features have been extracted (`test_features.ipynb`), but no model has 
 | Oct 18 – Oct 25 | Data exploration, literature review, quick baseline | Done |
 | Oct 26 – Nov 8 | Crop pipeline, clip-level splits, feature extraction, evaluation framework | Done |
 | Nov 9 – Nov 22 | Generative and discriminative models | Done |
-| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | Analysis done; test features extracted; final test evaluation next |
+| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | Analysis done; configurations frozen; final test evaluation next |
 | Dec 5 – Dec 12 | Final report and code release | |
 
 ## References

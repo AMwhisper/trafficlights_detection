@@ -1,0 +1,11 @@
+family,round,n_configs,best,macro_f1,next
+logreg,0,9,logreg|C=0.01|global=64,0.6388667855408553,"add C=0.001, input=128"
+logreg,1,16,logreg|C=0.001|global=128,0.6547962470437853,"add C=0.0001, input=256"
+logreg,2,25,logreg|C=0.0001|global=128,0.6677348393246989,still on edge: C
+knn,0,9,knn|k=15|global=64,0.6172949762443732,add pca=128
+knn,1,12,knn|k=15|global=64,0.6172949762443732,"interior, stop"
+svm,0,4,svm_rbf|C=10.0|global=64,0.6619009594695647,"add C=100.0, pca=128"
+svm,1,9,svm_rbf|C=10.0|global=64,0.6619009594695647,"interior, stop"
+rf,0,4,rf|leaf=5|maxfeat=sqrt,0.6050440709749411,add leaf=25
+rf,1,6,rf|leaf=25|maxfeat=sqrt,0.676997520570969,add leaf=125
+rf,2,8,rf|leaf=25|maxfeat=sqrt,0.676997520570969,"interior, stop"

@@ -30,7 +30,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score, recall_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from evaluate import (
+from .evaluate import (
     LISA_CLASSES,
     LISA_COLORS,
     color_and_shape_error_rates,

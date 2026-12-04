@@ -16,20 +16,38 @@ Two aspects set the project apart from typical approaches on this dataset:
 
 ```
 trafficlights_detection/
-├── data/                      # LISA dataset (NOT tracked by git, download manually)
-├── cache/                     # cached patches and features (NOT tracked by git)
+├── data/                          # LISA dataset (NOT tracked by git, download manually)
+├── cache/                         # cached patches and features (NOT tracked by git)
 ├── splits/
-│   └── annotations_clean.csv  # cleaned labels + fixed CV folds (tracked by git)
-├── data_exploration.ipynb     # Exploratory data analysis
-├── baseline.ipynb             # Color histogram + logistic regression baseline
-├── color_position.ipynb       # Feature experiment: color + position
-├── hog.ipynb                  # Main feature pipeline: all features, fixed folds, ablation, export
-├── DATA_PACKAGE.md            # Description of the shared features and folds
+│   ├── annotations_clean.csv      # cleaned training labels + fixed CV folds (tracked by git)
+│   └── annotations_test.csv       # cleaned test labels, no folds (tracked by git)
+├── results/                       # result tables and out-of-fold posteriors (oof_*.npz)
+├── src/
+│   ├── evaluation/                # shared scoring code (Python package)
+│   │   ├── evaluate.py            # metrics, error decomposition, loss matrix, minimum-risk rule
+│   │   └── cv_runner.py           # load_data, build_pipeline, run_cv, pooled_metrics, save_oof
+│   ├── models/                    # classifiers (Python package)
+│   │   ├── gaussian_model.py      # Gaussian class-conditional classifier (full/diag/shrinkage/RDA, ...)
+│   │   └── gmm_model.py           # per-class GMM classifier
+│   ├── exploration/
+│   │   └── data_exploration.ipynb # exploratory data analysis
+│   ├── features/
+│   │   ├── hog.ipynb              # main feature pipeline: all features, fixed folds, ablation, export
+│   │   └── test_features.ipynb    # test package built with the frozen pipeline
+│   ├── experiments/
+│   │   ├── 01_pca_study.ipynb     # PCA study
+│   │   └── 02_generative_models.ipynb  # Gaussian / RDA / GMM, minimum-risk, error analysis
+│   └── archive/                   # superseded early experiments, kept for the record
+│       ├── baseline.ipynb         # color histogram + logistic regression baseline
+│       └── color_position.ipynb   # feature experiment: color + position
+├── FEATURES.md                    # description of the shared features and folds
 ├── .gitignore
 └── README.md
 ```
 
-Other intermediate feature-experiment notebooks are superseded by `hog.ipynb`, which reproduces all feature sets from one cache. More notebooks and source files (e.g. `src/evaluate.py`) will be added for the modeling stage.
+The notebooks under `src/archive/` are superseded by `src/features/hog.ipynb`, which reproduces all feature sets from one cache.
+
+**Paths and imports.** Every notebook starts by switching its working directory to the repository root, wherever it is opened from, so `data/`, `cache/`, `splits/` and `results/` are always relative to the root. The shared code is imported as a package, e.g. `from src.evaluation.cv_runner import load_data` and `from src.models.gaussian_model import GaussianBayesClassifier`.
 
 ## Getting the Data
 
@@ -59,7 +77,7 @@ data/
 
 The folder name and nesting matter: the notebooks look for annotations in `data/Annotations/Annotations/`. The `sample-*` folders are duplicates shipped with the dataset and are excluded by the code; you may delete them.
 
-`data/` and `cache/` are listed in `.gitignore`. Please do not commit any data or cached files. Cached files that need to be shared are exchanged via a shared drive (see `DATA_PACKAGE.md`).
+`data/` and `cache/` are listed in `.gitignore`. Please do not commit any data or cached files. Cached files that need to be shared are exchanged via a shared drive (see `FEATURES.md`).
 
 **If you only work on models**, you do not need the raw dataset: the shared feature file plus `splits/annotations_clean.csv` are enough.
 
@@ -93,7 +111,7 @@ All shared results use the following settings. Changing any of them invalidates 
 
 ## Notebooks
 
-### `data_exploration.ipynb`
+### `src/exploration/data_exploration.ipynb`
 
 Exploratory data analysis. Each section ends with a **Decision** cell recording the pipeline parameter it determines, and the notebook ends with a summary table to fill in. Run the cells in order, since later cells depend on variables defined earlier (`ann`, `crop`, ...).
 
@@ -109,17 +127,17 @@ Sections 1–5 only read the annotation CSVs and run in seconds. Sections 6–7 
 | 6. Visual inspection | Indexes all frames, crops lights with a 15% margin, and shows random samples per class (day, night, and the smallest 10% of boxes). | Label-noise estimate; size at which arrows become unreadable |
 | 7. Color feature preview | Hue histograms of lit pixels (high saturation and brightness) for go/stop/warning, day vs. night. | Hue encoding (red wraps around 0/179); evidence for GMMs |
 
-### `baseline.ipynb`
+### `src/archive/baseline.ipynb`
 
 The first reference result: a 35-dimensional color-only feature (18-bin hue histogram of lit pixels, saturation and value histograms, lit-pixel fraction) with class-weighted logistic regression. It uses only the 18 training clips and grouped cross-validation by clip, and reports pooled out-of-fold metrics and the error decomposition.
 
 This notebook uses the earlier 6-fold `StratifiedGroupKFold` split. Its numbers are kept for the record, but **the official results use the fixed 5-fold split in `hog.ipynb`**, where the baseline is reproduced as the "color" feature set.
 
-### `color_position.ipynb`
+### `src/archive/color_position.ipynb`
 
 Feature experiment that adds 4 position features (brightness share of the top/middle/bottom thirds, height of the brightest pixels) to the color features. It showed that position resolves most red/yellow confusion. Superseded by `hog.ipynb`.
 
-### `hog.ipynb`
+### `src/features/hog.ipynb`
 
 The main feature pipeline, producing all shared data for the modeling stage.
 
@@ -129,7 +147,7 @@ The main feature pipeline, producing all shared data for the modeling stage.
 4. **Fixed 5-fold assignment**: one night clip per fold, day clips assigned by a random search that balances fold sizes and class presence (using labels only, never model results). Stored in `ann["fold"]`.
 5. **Ablation**: logistic regression on five feature sets (color, + position, + red, HOG only, all), with pooled OOF metrics, per-fold macro-F1, and the error decomposition.
 6. **Analysis**: confusion matrix, day/night breakdown, per-clip error table, and visualization of misclassified patches.
-7. **Export**: writes `splits/annotations_clean.csv` and `cache/features_color_pos_red_hog.npz` for the teammate. See `DATA_PACKAGE.md` for the file formats.
+7. **Export**: writes `splits/annotations_clean.csv` and `cache/features_color_pos_red_hog.npz` for the teammate. See `FEATURES.md` for the file formats.
 
 ## Results So Far
 

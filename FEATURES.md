@@ -1,6 +1,6 @@
 # Data Package for the Modeling Stage
 
-This document describes the features, labels, and cross-validation folds shared between team members for the modeling stage of the project. All files are produced by `hog.ipynb`.
+This document describes the features, labels, and cross-validation folds shared between team members for the modeling stage of the project. All files are produced by `src/features/hog.ipynb`; the matching test files come from `src/features/test_features.ipynb`.
 
 Everything is computed from the **18 training clips only**. The 4 test sequences (`daySequence1/2`, `nightSequence1/2`) are untouched and reserved for the final evaluation.
 
@@ -89,7 +89,7 @@ Any preprocessing that learns from data (standardization, PCA, ...) must be **fi
 | Shape error | Correct color, but wrong arrow/circle type |
 | Red → green rate | Among true red lights, fraction predicted as any green class |
 
-Color error + shape error = total six-class error. The reference implementations (`run_cv`, `summarize`, `error_decomposition`) are in section 6 of `hog.ipynb`. They should be moved into `src/evaluate.py` so that both team members compute metrics with exactly the same code.
+Color error + shape error = total six-class error. The shared implementations are in `src/evaluation/evaluate.py` (metrics, error decomposition, loss matrix) and `src/evaluation/cv_runner.py` (fixed-fold cross-validation), so that both team members compute metrics with exactly the same code.
 
 ## Current Results
 
@@ -117,6 +117,7 @@ These are the reference numbers that new models should be compared against.
 import numpy as np
 import pandas as pd
 
+# paths are relative to the repository root
 ann = pd.read_csv("splits/annotations_clean.csv")
 d = np.load("cache/features_color_pos_red_hog.npz")
 X, feature_names = d["X"], d["feature_names"]

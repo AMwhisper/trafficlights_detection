@@ -21,7 +21,8 @@ trafficlights_detection/
 ├── splits/
 │   ├── annotations_clean.csv      # cleaned training labels + fixed CV folds (tracked by git)
 │   └── annotations_test.csv       # cleaned test labels, no folds (tracked by git)
-├── results/                       # result tables and out-of-fold posteriors (oof_*.npz)
+├── results/                       # result tables and out-of-fold posteriors (oof_*.npz);
+│                                  #   cv_cache/ is a local run cache (NOT tracked by git)
 ├── src/
 │   ├── evaluation/                # shared scoring code (Python package)
 │   │   ├── evaluate.py            # metrics, error decomposition, loss matrix, minimum-risk rule
@@ -36,7 +37,8 @@ trafficlights_detection/
 │   │   └── test_features.ipynb    # test package built with the frozen pipeline
 │   ├── experiments/
 │   │   ├── 01_pca_study.ipynb     # PCA study
-│   │   └── 02_generative_models.ipynb  # Gaussian / RDA / GMM, minimum-risk, error analysis
+│   │   ├── 02_generative_models.ipynb  # Gaussian / RDA / GMM, minimum-risk, error analysis
+│   │   └── discriminative_models.ipynb # tuned LR / k-NN / SVM / RF, comparison, minimum-risk
 │   └── archive/                   # superseded early experiments, kept for the record
 │       ├── baseline.ipynb         # color histogram + logistic regression baseline
 │       └── color_position.ipynb   # feature experiment: color + position
@@ -149,6 +151,23 @@ The main feature pipeline, producing all shared data for the modeling stage.
 6. **Analysis**: confusion matrix, day/night breakdown, per-clip error table, and visualization of misclassified patches.
 7. **Export**: writes `splits/annotations_clean.csv` and `cache/features_color_pos_red_hog.npz` for the teammate. See `FEATURES.md` for the file formats.
 
+### `src/features/test_features.ipynb`
+
+Builds the held-out test package (`daySequence1/2`, `nightSequence1/2`) with the frozen pipeline: same filters, subsampling, patches and feature functions as `hog.ipynb`. It recomputes the training features with its own code and asserts they match the shared file exactly, then writes `splits/annotations_test.csv` (11,502 rows, no folds) and the test patches and features to `cache/`. It reports train vs. test label distributions and feature shifts but trains no model.
+
+### `src/experiments/01_pca_study.ipynb` and `src/experiments/02_generative_models.ipynb`
+
+PCA study (dimension, global vs. HOG-only PCA) and the generative models: Gaussian class-conditional models with full / diagonal / shrinkage / tied / RDA covariances and per-class GMMs, minimum-risk decisions and error analysis. The frozen generative configuration is documented in notebook 02.
+
+### `src/experiments/discriminative_models.ipynb`
+
+Logistic regression, k-NN, SVM and random forest, each tuned over a small grid through the shared `run_cv`, then compared with the frozen generative model on the same folds:
+
+1. Grids per family; complete CV outputs are cached in `results/cv_cache/` (keyed by label and a hash of all parameters), out-of-fold posteriors are saved as `results/oof_*.npz`.
+2. Best configuration per family vs. Gaussian RDA (`results/comparison_all_models.csv`), with per-fold macro-F1.
+3. Probability quality (log loss, Brier, reliability). Only logistic regression's posteriors are corrected from balanced to empirical priors: SVC's Platt scaling is already fit to the empirical class frequencies and random forest keeps only part of the class weighting, and the notebook checks this choice against the log loss.
+4. Minimum-risk sweep over the red → green cost (`results/minrisk_sweep_all_models.csv`) and error analysis of the best discriminative model (day/night, box height, agreement with the generative model).
+
 ## Results So Far
 
 Logistic regression (`StandardScaler`, `class_weight="balanced"`), pooled out-of-fold over the fixed 5 folds of the 18 training clips:
@@ -168,7 +187,23 @@ Key findings so far:
 - **HOG fixes most shape errors** and also infers color implicitly from lamp position. It also makes results more stable across folds.
 - **Some errors are not recoverable from pixels**, e.g. LED lights captured while off (flicker) and heavily overexposed or color-shifted frames in `dayClip13`.
 
-The four test sequences have not been used yet.
+### Model comparison
+
+Best configuration of each family, pooled out-of-fold over the fixed 5 folds (`results/comparison_all_models.csv`, `results/minrisk_sweep_all_models.csv`):
+
+| Model | Configuration | Macro-F1 | Fold mean ± std | Color error | Shape error | Red → green | Red → green, min-risk (cost 20) |
+|---|---|---|---|---|---|---|---|
+| Logistic regression | C = 0.01, balanced, global PCA 64 | 0.639 | 0.609 ± 0.099 | 2.0% | 13.0% | 0.77% | 0.06% |
+| k-NN | k = 15, distance-weighted, global PCA 64 | 0.617 | 0.574 ± 0.073 | 1.0% | 10.7% | 0.11% | 0.02% |
+| SVM | RBF, C = 10, balanced, global PCA 64 | 0.662 | **0.632 ± 0.054** | 0.8% | 10.5% | 0.15% | 0.04% |
+| Random forest | 300 trees, min leaf 5, √p features, no PCA | 0.605 | 0.569 ± 0.098 | **0.7%** | 10.2% | 0.34% | 0.00% |
+| Gaussian RDA (generative) | λ = 0.9, global PCA 32, empirical priors | **0.700** | 0.625 ± 0.148 | 1.2% | **8.1%** | **0.11%** | 0.08% |
+
+- Each row is the best of its own grid on the same folds, which is slightly optimistic for every family; the unbiased comparison is the one-time test evaluation.
+- Gaussian RDA has the best pooled macro-F1 and the lowest shape error, but its per-fold macro-F1 varies much more. By fold mean, RDA and the RBF SVM are tied; the gaps between families are smaller than the fold-to-fold spread.
+- The minimum-risk rule with red → green cost 20 lowers the red → green rate of every model at almost no cost in accuracy, except random forest, whose less confident posteriors lose 1.5 points of accuracy at cost 20 and much more at higher costs.
+
+The test features have been extracted (`test_features.ipynb`), but no model has been evaluated on the test sequences yet.
 
 ## Project Timeline
 
@@ -176,9 +211,9 @@ The four test sequences have not been used yet.
 |---|---|---|
 | Oct 17 | Proposal submitted | Done |
 | Oct 18 – Oct 25 | Data exploration, literature review, quick baseline | Done |
-| Oct 26 – Nov 8 | Crop pipeline, clip-level splits, feature extraction, evaluation framework | Features and folds done |
-| Nov 9 – Nov 22 | Generative and discriminative models | Next |
-| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | |
+| Oct 26 – Nov 8 | Crop pipeline, clip-level splits, feature extraction, evaluation framework | Done |
+| Nov 9 – Nov 22 | Generative and discriminative models | Done |
+| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | Analysis done; test features extracted; final test evaluation next |
 | Dec 5 – Dec 12 | Final report and code release | |
 
 ## References

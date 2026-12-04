@@ -1,0 +1,140 @@
+{
+  "frozen_on": "2026-12-04",
+  "source": "src/experiments/discriminative_models.ipynb",
+  "selection": "best pooled out-of-fold macro-F1 of the empirical-prior MAP decision per family (fixed 5 folds, 18 training clips); Gaussian RDA is the frozen generative configuration",
+  "decision": "MAP under the empirical (training) class priors",
+  "min_risk": {
+    "loss_matrix": "src.evaluation.evaluate.make_lisa_loss_matrix",
+    "red_to_green": 20.0
+  },
+  "posterior_rules": {
+    "prior_corrected": "p_balanced * training class prior, renormalized",
+    "as_is": "predict_proba used unchanged"
+  },
+  "preprocessing": "src.evaluation.cv_runner.build_pipeline: StandardScaler, then PCA when pca_mode is 'global'; fit on the training data only",
+  "seed": 0,
+  "n_features": 797,
+  "classes": [
+    "go",
+    "goLeft",
+    "stop",
+    "stopLeft",
+    "warning",
+    "warningLeft"
+  ],
+  "models": {
+    "logreg": {
+      "label": "logreg|C=0.1|global=64",
+      "estimator": "LogisticRegression",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 5000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "pca_mode": "global",
+      "n_pca": 64,
+      "posterior": "prior_corrected",
+      "cv_macro_f1_empirical_map": 0.639
+    },
+    "knn": {
+      "label": "knn|k=15|global=64",
+      "estimator": "KNeighborsClassifier",
+      "params": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 15,
+        "p": 2,
+        "weights": "distance"
+      },
+      "pca_mode": "global",
+      "n_pca": 64,
+      "posterior": "as_is",
+      "cv_macro_f1_empirical_map": 0.6173
+    },
+    "svm": {
+      "label": "svm_rbf|C=10.0|global=64",
+      "estimator": "SVC",
+      "params": {
+        "C": 10.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": true,
+        "random_state": 0,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "pca_mode": "global",
+      "n_pca": 64,
+      "posterior": "as_is",
+      "cv_macro_f1_empirical_map": 0.6619
+    },
+    "rf": {
+      "label": "rf|leaf=1|maxfeat=sqrt|cw=none",
+      "estimator": "RandomForestClassifier",
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "pca_mode": "none",
+      "n_pca": null,
+      "posterior": "as_is",
+      "cv_macro_f1_empirical_map": 0.5944
+    },
+    "gauss_rda": {
+      "label": "gauss_rda|lam=0.9|global=32",
+      "estimator": "GaussianBayesClassifier",
+      "params": {
+        "covariance_type": "rda",
+        "priors": "empirical",
+        "rda_gamma": 0.0,
+        "rda_lambda": 0.9,
+        "reg_covar": 1e-06,
+        "shrinkage": 0.2
+      },
+      "pca_mode": "global",
+      "n_pca": 32,
+      "posterior": "as_is",
+      "cv_macro_f1_empirical_map": 0.6996
+    }
+  }
+}

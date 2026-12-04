@@ -1,0 +1,1081 @@
+model,decision,subset,true,pred,count
+logreg,MAP,all,go,go,4286
+logreg,MAP,all,go,goLeft,264
+logreg,MAP,all,go,stop,53
+logreg,MAP,all,go,stopLeft,29
+logreg,MAP,all,go,warning,116
+logreg,MAP,all,go,warningLeft,10
+logreg,MAP,all,goLeft,go,132
+logreg,MAP,all,goLeft,goLeft,98
+logreg,MAP,all,goLeft,stop,3
+logreg,MAP,all,goLeft,stopLeft,3
+logreg,MAP,all,goLeft,warning,2
+logreg,MAP,all,goLeft,warningLeft,7
+logreg,MAP,all,stop,go,111
+logreg,MAP,all,stop,goLeft,5
+logreg,MAP,all,stop,stop,4756
+logreg,MAP,all,stop,stopLeft,311
+logreg,MAP,all,stop,warning,6
+logreg,MAP,all,stop,warningLeft,2
+logreg,MAP,all,stopLeft,go,14
+logreg,MAP,all,stopLeft,goLeft,4
+logreg,MAP,all,stopLeft,stop,664
+logreg,MAP,all,stopLeft,stopLeft,326
+logreg,MAP,all,stopLeft,warning,3
+logreg,MAP,all,stopLeft,warningLeft,0
+logreg,MAP,all,warning,go,9
+logreg,MAP,all,warning,goLeft,2
+logreg,MAP,all,warning,stop,34
+logreg,MAP,all,warning,stopLeft,2
+logreg,MAP,all,warning,warning,229
+logreg,MAP,all,warning,warningLeft,11
+logreg,MAP,all,warningLeft,go,1
+logreg,MAP,all,warningLeft,goLeft,5
+logreg,MAP,all,warningLeft,stop,0
+logreg,MAP,all,warningLeft,stopLeft,2
+logreg,MAP,all,warningLeft,warning,2
+logreg,MAP,all,warningLeft,warningLeft,0
+logreg,MAP,day,go,go,1085
+logreg,MAP,day,go,goLeft,186
+logreg,MAP,day,go,stop,30
+logreg,MAP,day,go,stopLeft,22
+logreg,MAP,day,go,warning,84
+logreg,MAP,day,go,warningLeft,1
+logreg,MAP,day,goLeft,go,63
+logreg,MAP,day,goLeft,goLeft,39
+logreg,MAP,day,goLeft,stop,2
+logreg,MAP,day,goLeft,stopLeft,3
+logreg,MAP,day,goLeft,warning,1
+logreg,MAP,day,goLeft,warningLeft,1
+logreg,MAP,day,stop,go,13
+logreg,MAP,day,stop,goLeft,1
+logreg,MAP,day,stop,stop,1240
+logreg,MAP,day,stop,stopLeft,133
+logreg,MAP,day,stop,warning,2
+logreg,MAP,day,stop,warningLeft,1
+logreg,MAP,day,stopLeft,go,6
+logreg,MAP,day,stopLeft,goLeft,2
+logreg,MAP,day,stopLeft,stop,415
+logreg,MAP,day,stopLeft,stopLeft,153
+logreg,MAP,day,stopLeft,warning,0
+logreg,MAP,day,stopLeft,warningLeft,0
+logreg,MAP,day,warning,go,1
+logreg,MAP,day,warning,goLeft,2
+logreg,MAP,day,warning,stop,2
+logreg,MAP,day,warning,stopLeft,2
+logreg,MAP,day,warning,warning,68
+logreg,MAP,day,warning,warningLeft,9
+logreg,MAP,day,warningLeft,go,1
+logreg,MAP,day,warningLeft,goLeft,5
+logreg,MAP,day,warningLeft,stop,0
+logreg,MAP,day,warningLeft,stopLeft,2
+logreg,MAP,day,warningLeft,warning,2
+logreg,MAP,day,warningLeft,warningLeft,0
+logreg,MAP,night,go,go,3201
+logreg,MAP,night,go,goLeft,78
+logreg,MAP,night,go,stop,23
+logreg,MAP,night,go,stopLeft,7
+logreg,MAP,night,go,warning,32
+logreg,MAP,night,go,warningLeft,9
+logreg,MAP,night,goLeft,go,69
+logreg,MAP,night,goLeft,goLeft,59
+logreg,MAP,night,goLeft,stop,1
+logreg,MAP,night,goLeft,stopLeft,0
+logreg,MAP,night,goLeft,warning,1
+logreg,MAP,night,goLeft,warningLeft,6
+logreg,MAP,night,stop,go,98
+logreg,MAP,night,stop,goLeft,4
+logreg,MAP,night,stop,stop,3516
+logreg,MAP,night,stop,stopLeft,178
+logreg,MAP,night,stop,warning,4
+logreg,MAP,night,stop,warningLeft,1
+logreg,MAP,night,stopLeft,go,8
+logreg,MAP,night,stopLeft,goLeft,2
+logreg,MAP,night,stopLeft,stop,249
+logreg,MAP,night,stopLeft,stopLeft,173
+logreg,MAP,night,stopLeft,warning,3
+logreg,MAP,night,stopLeft,warningLeft,0
+logreg,MAP,night,warning,go,8
+logreg,MAP,night,warning,goLeft,0
+logreg,MAP,night,warning,stop,32
+logreg,MAP,night,warning,stopLeft,0
+logreg,MAP,night,warning,warning,161
+logreg,MAP,night,warning,warningLeft,2
+logreg,MAP,night,warningLeft,go,0
+logreg,MAP,night,warningLeft,goLeft,0
+logreg,MAP,night,warningLeft,stop,0
+logreg,MAP,night,warningLeft,stopLeft,0
+logreg,MAP,night,warningLeft,warning,0
+logreg,MAP,night,warningLeft,warningLeft,0
+knn,MAP,all,go,go,4632
+knn,MAP,all,go,goLeft,51
+knn,MAP,all,go,stop,48
+knn,MAP,all,go,stopLeft,12
+knn,MAP,all,go,warning,15
+knn,MAP,all,go,warningLeft,0
+knn,MAP,all,goLeft,go,180
+knn,MAP,all,goLeft,goLeft,53
+knn,MAP,all,goLeft,stop,0
+knn,MAP,all,goLeft,stopLeft,5
+knn,MAP,all,goLeft,warning,6
+knn,MAP,all,goLeft,warningLeft,1
+knn,MAP,all,stop,go,52
+knn,MAP,all,stop,goLeft,4
+knn,MAP,all,stop,stop,4950
+knn,MAP,all,stop,stopLeft,171
+knn,MAP,all,stop,warning,14
+knn,MAP,all,stop,warningLeft,0
+knn,MAP,all,stopLeft,go,2
+knn,MAP,all,stopLeft,goLeft,0
+knn,MAP,all,stopLeft,stop,740
+knn,MAP,all,stopLeft,stopLeft,269
+knn,MAP,all,stopLeft,warning,0
+knn,MAP,all,stopLeft,warningLeft,0
+knn,MAP,all,warning,go,32
+knn,MAP,all,warning,goLeft,0
+knn,MAP,all,warning,stop,10
+knn,MAP,all,warning,stopLeft,0
+knn,MAP,all,warning,warning,235
+knn,MAP,all,warning,warningLeft,10
+knn,MAP,all,warningLeft,go,0
+knn,MAP,all,warningLeft,goLeft,0
+knn,MAP,all,warningLeft,stop,0
+knn,MAP,all,warningLeft,stopLeft,6
+knn,MAP,all,warningLeft,warning,0
+knn,MAP,all,warningLeft,warningLeft,4
+knn,MAP,day,go,go,1304
+knn,MAP,day,go,goLeft,45
+knn,MAP,day,go,stop,44
+knn,MAP,day,go,stopLeft,9
+knn,MAP,day,go,warning,6
+knn,MAP,day,go,warningLeft,0
+knn,MAP,day,goLeft,go,71
+knn,MAP,day,goLeft,goLeft,33
+knn,MAP,day,goLeft,stop,0
+knn,MAP,day,goLeft,stopLeft,5
+knn,MAP,day,goLeft,warning,0
+knn,MAP,day,goLeft,warningLeft,0
+knn,MAP,day,stop,go,14
+knn,MAP,day,stop,goLeft,1
+knn,MAP,day,stop,stop,1321
+knn,MAP,day,stop,stopLeft,54
+knn,MAP,day,stop,warning,0
+knn,MAP,day,stop,warningLeft,0
+knn,MAP,day,stopLeft,go,1
+knn,MAP,day,stopLeft,goLeft,0
+knn,MAP,day,stopLeft,stop,405
+knn,MAP,day,stopLeft,stopLeft,170
+knn,MAP,day,stopLeft,warning,0
+knn,MAP,day,stopLeft,warningLeft,0
+knn,MAP,day,warning,go,4
+knn,MAP,day,warning,goLeft,0
+knn,MAP,day,warning,stop,3
+knn,MAP,day,warning,stopLeft,0
+knn,MAP,day,warning,warning,67
+knn,MAP,day,warning,warningLeft,10
+knn,MAP,day,warningLeft,go,0
+knn,MAP,day,warningLeft,goLeft,0
+knn,MAP,day,warningLeft,stop,0
+knn,MAP,day,warningLeft,stopLeft,6
+knn,MAP,day,warningLeft,warning,0
+knn,MAP,day,warningLeft,warningLeft,4
+knn,MAP,night,go,go,3328
+knn,MAP,night,go,goLeft,6
+knn,MAP,night,go,stop,4
+knn,MAP,night,go,stopLeft,3
+knn,MAP,night,go,warning,9
+knn,MAP,night,go,warningLeft,0
+knn,MAP,night,goLeft,go,109
+knn,MAP,night,goLeft,goLeft,20
+knn,MAP,night,goLeft,stop,0
+knn,MAP,night,goLeft,stopLeft,0
+knn,MAP,night,goLeft,warning,6
+knn,MAP,night,goLeft,warningLeft,1
+knn,MAP,night,stop,go,38
+knn,MAP,night,stop,goLeft,3
+knn,MAP,night,stop,stop,3629
+knn,MAP,night,stop,stopLeft,117
+knn,MAP,night,stop,warning,14
+knn,MAP,night,stop,warningLeft,0
+knn,MAP,night,stopLeft,go,1
+knn,MAP,night,stopLeft,goLeft,0
+knn,MAP,night,stopLeft,stop,335
+knn,MAP,night,stopLeft,stopLeft,99
+knn,MAP,night,stopLeft,warning,0
+knn,MAP,night,stopLeft,warningLeft,0
+knn,MAP,night,warning,go,28
+knn,MAP,night,warning,goLeft,0
+knn,MAP,night,warning,stop,7
+knn,MAP,night,warning,stopLeft,0
+knn,MAP,night,warning,warning,168
+knn,MAP,night,warning,warningLeft,0
+knn,MAP,night,warningLeft,go,0
+knn,MAP,night,warningLeft,goLeft,0
+knn,MAP,night,warningLeft,stop,0
+knn,MAP,night,warningLeft,stopLeft,0
+knn,MAP,night,warningLeft,warning,0
+knn,MAP,night,warningLeft,warningLeft,0
+svm,MAP,all,go,go,4588
+svm,MAP,all,go,goLeft,107
+svm,MAP,all,go,stop,24
+svm,MAP,all,go,stopLeft,2
+svm,MAP,all,go,warning,36
+svm,MAP,all,go,warningLeft,1
+svm,MAP,all,goLeft,go,168
+svm,MAP,all,goLeft,goLeft,68
+svm,MAP,all,goLeft,stop,0
+svm,MAP,all,goLeft,stopLeft,0
+svm,MAP,all,goLeft,warning,4
+svm,MAP,all,goLeft,warningLeft,5
+svm,MAP,all,stop,go,86
+svm,MAP,all,stop,goLeft,0
+svm,MAP,all,stop,stop,4835
+svm,MAP,all,stop,stopLeft,262
+svm,MAP,all,stop,warning,6
+svm,MAP,all,stop,warningLeft,2
+svm,MAP,all,stopLeft,go,10
+svm,MAP,all,stopLeft,goLeft,0
+svm,MAP,all,stopLeft,stop,633
+svm,MAP,all,stopLeft,stopLeft,367
+svm,MAP,all,stopLeft,warning,1
+svm,MAP,all,stopLeft,warningLeft,0
+svm,MAP,all,warning,go,13
+svm,MAP,all,warning,goLeft,0
+svm,MAP,all,warning,stop,17
+svm,MAP,all,warning,stopLeft,0
+svm,MAP,all,warning,warning,246
+svm,MAP,all,warning,warningLeft,11
+svm,MAP,all,warningLeft,go,0
+svm,MAP,all,warningLeft,goLeft,0
+svm,MAP,all,warningLeft,stop,0
+svm,MAP,all,warningLeft,stopLeft,0
+svm,MAP,all,warningLeft,warning,1
+svm,MAP,all,warningLeft,warningLeft,9
+svm,MAP,day,go,go,1303
+svm,MAP,day,go,goLeft,69
+svm,MAP,day,go,stop,18
+svm,MAP,day,go,stopLeft,1
+svm,MAP,day,go,warning,16
+svm,MAP,day,go,warningLeft,1
+svm,MAP,day,goLeft,go,71
+svm,MAP,day,goLeft,goLeft,36
+svm,MAP,day,goLeft,stop,0
+svm,MAP,day,goLeft,stopLeft,0
+svm,MAP,day,goLeft,warning,0
+svm,MAP,day,goLeft,warningLeft,2
+svm,MAP,day,stop,go,57
+svm,MAP,day,stop,goLeft,0
+svm,MAP,day,stop,stop,1278
+svm,MAP,day,stop,stopLeft,55
+svm,MAP,day,stop,warning,0
+svm,MAP,day,stop,warningLeft,0
+svm,MAP,day,stopLeft,go,5
+svm,MAP,day,stopLeft,goLeft,0
+svm,MAP,day,stopLeft,stop,352
+svm,MAP,day,stopLeft,stopLeft,219
+svm,MAP,day,stopLeft,warning,0
+svm,MAP,day,stopLeft,warningLeft,0
+svm,MAP,day,warning,go,0
+svm,MAP,day,warning,goLeft,0
+svm,MAP,day,warning,stop,1
+svm,MAP,day,warning,stopLeft,0
+svm,MAP,day,warning,warning,75
+svm,MAP,day,warning,warningLeft,8
+svm,MAP,day,warningLeft,go,0
+svm,MAP,day,warningLeft,goLeft,0
+svm,MAP,day,warningLeft,stop,0
+svm,MAP,day,warningLeft,stopLeft,0
+svm,MAP,day,warningLeft,warning,1
+svm,MAP,day,warningLeft,warningLeft,9
+svm,MAP,night,go,go,3285
+svm,MAP,night,go,goLeft,38
+svm,MAP,night,go,stop,6
+svm,MAP,night,go,stopLeft,1
+svm,MAP,night,go,warning,20
+svm,MAP,night,go,warningLeft,0
+svm,MAP,night,goLeft,go,97
+svm,MAP,night,goLeft,goLeft,32
+svm,MAP,night,goLeft,stop,0
+svm,MAP,night,goLeft,stopLeft,0
+svm,MAP,night,goLeft,warning,4
+svm,MAP,night,goLeft,warningLeft,3
+svm,MAP,night,stop,go,29
+svm,MAP,night,stop,goLeft,0
+svm,MAP,night,stop,stop,3557
+svm,MAP,night,stop,stopLeft,207
+svm,MAP,night,stop,warning,6
+svm,MAP,night,stop,warningLeft,2
+svm,MAP,night,stopLeft,go,5
+svm,MAP,night,stopLeft,goLeft,0
+svm,MAP,night,stopLeft,stop,281
+svm,MAP,night,stopLeft,stopLeft,148
+svm,MAP,night,stopLeft,warning,1
+svm,MAP,night,stopLeft,warningLeft,0
+svm,MAP,night,warning,go,13
+svm,MAP,night,warning,goLeft,0
+svm,MAP,night,warning,stop,16
+svm,MAP,night,warning,stopLeft,0
+svm,MAP,night,warning,warning,171
+svm,MAP,night,warning,warningLeft,3
+svm,MAP,night,warningLeft,go,0
+svm,MAP,night,warningLeft,goLeft,0
+svm,MAP,night,warningLeft,stop,0
+svm,MAP,night,warningLeft,stopLeft,0
+svm,MAP,night,warningLeft,warning,0
+svm,MAP,night,warningLeft,warningLeft,0
+rf,MAP,all,go,go,4745
+rf,MAP,all,go,goLeft,5
+rf,MAP,all,go,stop,6
+rf,MAP,all,go,stopLeft,1
+rf,MAP,all,go,warning,1
+rf,MAP,all,go,warningLeft,0
+rf,MAP,all,goLeft,go,213
+rf,MAP,all,goLeft,goLeft,25
+rf,MAP,all,goLeft,stop,0
+rf,MAP,all,goLeft,stopLeft,5
+rf,MAP,all,goLeft,warning,2
+rf,MAP,all,goLeft,warningLeft,0
+rf,MAP,all,stop,go,90
+rf,MAP,all,stop,goLeft,0
+rf,MAP,all,stop,stop,5026
+rf,MAP,all,stop,stopLeft,72
+rf,MAP,all,stop,warning,3
+rf,MAP,all,stop,warningLeft,0
+rf,MAP,all,stopLeft,go,21
+rf,MAP,all,stopLeft,goLeft,0
+rf,MAP,all,stopLeft,stop,678
+rf,MAP,all,stopLeft,stopLeft,311
+rf,MAP,all,stopLeft,warning,1
+rf,MAP,all,stopLeft,warningLeft,0
+rf,MAP,all,warning,go,2
+rf,MAP,all,warning,goLeft,0
+rf,MAP,all,warning,stop,28
+rf,MAP,all,warning,stopLeft,0
+rf,MAP,all,warning,warning,257
+rf,MAP,all,warning,warningLeft,0
+rf,MAP,all,warningLeft,go,0
+rf,MAP,all,warningLeft,goLeft,0
+rf,MAP,all,warningLeft,stop,0
+rf,MAP,all,warningLeft,stopLeft,7
+rf,MAP,all,warningLeft,warning,1
+rf,MAP,all,warningLeft,warningLeft,2
+rf,MAP,day,go,go,1397
+rf,MAP,day,go,goLeft,5
+rf,MAP,day,go,stop,5
+rf,MAP,day,go,stopLeft,1
+rf,MAP,day,go,warning,0
+rf,MAP,day,go,warningLeft,0
+rf,MAP,day,goLeft,go,88
+rf,MAP,day,goLeft,goLeft,16
+rf,MAP,day,goLeft,stop,0
+rf,MAP,day,goLeft,stopLeft,5
+rf,MAP,day,goLeft,warning,0
+rf,MAP,day,goLeft,warningLeft,0
+rf,MAP,day,stop,go,90
+rf,MAP,day,stop,goLeft,0
+rf,MAP,day,stop,stop,1270
+rf,MAP,day,stop,stopLeft,30
+rf,MAP,day,stop,warning,0
+rf,MAP,day,stop,warningLeft,0
+rf,MAP,day,stopLeft,go,15
+rf,MAP,day,stopLeft,goLeft,0
+rf,MAP,day,stopLeft,stop,346
+rf,MAP,day,stopLeft,stopLeft,215
+rf,MAP,day,stopLeft,warning,0
+rf,MAP,day,stopLeft,warningLeft,0
+rf,MAP,day,warning,go,2
+rf,MAP,day,warning,goLeft,0
+rf,MAP,day,warning,stop,13
+rf,MAP,day,warning,stopLeft,0
+rf,MAP,day,warning,warning,69
+rf,MAP,day,warning,warningLeft,0
+rf,MAP,day,warningLeft,go,0
+rf,MAP,day,warningLeft,goLeft,0
+rf,MAP,day,warningLeft,stop,0
+rf,MAP,day,warningLeft,stopLeft,7
+rf,MAP,day,warningLeft,warning,1
+rf,MAP,day,warningLeft,warningLeft,2
+rf,MAP,night,go,go,3348
+rf,MAP,night,go,goLeft,0
+rf,MAP,night,go,stop,1
+rf,MAP,night,go,stopLeft,0
+rf,MAP,night,go,warning,1
+rf,MAP,night,go,warningLeft,0
+rf,MAP,night,goLeft,go,125
+rf,MAP,night,goLeft,goLeft,9
+rf,MAP,night,goLeft,stop,0
+rf,MAP,night,goLeft,stopLeft,0
+rf,MAP,night,goLeft,warning,2
+rf,MAP,night,goLeft,warningLeft,0
+rf,MAP,night,stop,go,0
+rf,MAP,night,stop,goLeft,0
+rf,MAP,night,stop,stop,3756
+rf,MAP,night,stop,stopLeft,42
+rf,MAP,night,stop,warning,3
+rf,MAP,night,stop,warningLeft,0
+rf,MAP,night,stopLeft,go,6
+rf,MAP,night,stopLeft,goLeft,0
+rf,MAP,night,stopLeft,stop,332
+rf,MAP,night,stopLeft,stopLeft,96
+rf,MAP,night,stopLeft,warning,1
+rf,MAP,night,stopLeft,warningLeft,0
+rf,MAP,night,warning,go,0
+rf,MAP,night,warning,goLeft,0
+rf,MAP,night,warning,stop,15
+rf,MAP,night,warning,stopLeft,0
+rf,MAP,night,warning,warning,188
+rf,MAP,night,warning,warningLeft,0
+rf,MAP,night,warningLeft,go,0
+rf,MAP,night,warningLeft,goLeft,0
+rf,MAP,night,warningLeft,stop,0
+rf,MAP,night,warningLeft,stopLeft,0
+rf,MAP,night,warningLeft,warning,0
+rf,MAP,night,warningLeft,warningLeft,0
+gauss_rda,MAP,all,go,go,4240
+gauss_rda,MAP,all,go,goLeft,409
+gauss_rda,MAP,all,go,stop,16
+gauss_rda,MAP,all,go,stopLeft,8
+gauss_rda,MAP,all,go,warning,30
+gauss_rda,MAP,all,go,warningLeft,55
+gauss_rda,MAP,all,goLeft,go,129
+gauss_rda,MAP,all,goLeft,goLeft,85
+gauss_rda,MAP,all,goLeft,stop,0
+gauss_rda,MAP,all,goLeft,stopLeft,6
+gauss_rda,MAP,all,goLeft,warning,16
+gauss_rda,MAP,all,goLeft,warningLeft,9
+gauss_rda,MAP,all,stop,go,63
+gauss_rda,MAP,all,stop,goLeft,69
+gauss_rda,MAP,all,stop,stop,4769
+gauss_rda,MAP,all,stop,stopLeft,174
+gauss_rda,MAP,all,stop,warning,19
+gauss_rda,MAP,all,stop,warningLeft,97
+gauss_rda,MAP,all,stopLeft,go,4
+gauss_rda,MAP,all,stopLeft,goLeft,15
+gauss_rda,MAP,all,stopLeft,stop,735
+gauss_rda,MAP,all,stopLeft,stopLeft,238
+gauss_rda,MAP,all,stopLeft,warning,4
+gauss_rda,MAP,all,stopLeft,warningLeft,15
+gauss_rda,MAP,all,warning,go,15
+gauss_rda,MAP,all,warning,goLeft,12
+gauss_rda,MAP,all,warning,stop,3
+gauss_rda,MAP,all,warning,stopLeft,0
+gauss_rda,MAP,all,warning,warning,213
+gauss_rda,MAP,all,warning,warningLeft,44
+gauss_rda,MAP,all,warningLeft,go,0
+gauss_rda,MAP,all,warningLeft,goLeft,0
+gauss_rda,MAP,all,warningLeft,stop,0
+gauss_rda,MAP,all,warningLeft,stopLeft,4
+gauss_rda,MAP,all,warningLeft,warning,0
+gauss_rda,MAP,all,warningLeft,warningLeft,6
+gauss_rda,MAP,day,go,go,1022
+gauss_rda,MAP,day,go,goLeft,309
+gauss_rda,MAP,day,go,stop,15
+gauss_rda,MAP,day,go,stopLeft,6
+gauss_rda,MAP,day,go,warning,8
+gauss_rda,MAP,day,go,warningLeft,48
+gauss_rda,MAP,day,goLeft,go,58
+gauss_rda,MAP,day,goLeft,goLeft,43
+gauss_rda,MAP,day,goLeft,stop,0
+gauss_rda,MAP,day,goLeft,stopLeft,6
+gauss_rda,MAP,day,goLeft,warning,0
+gauss_rda,MAP,day,goLeft,warningLeft,2
+gauss_rda,MAP,day,stop,go,29
+gauss_rda,MAP,day,stop,goLeft,7
+gauss_rda,MAP,day,stop,stop,1209
+gauss_rda,MAP,day,stop,stopLeft,135
+gauss_rda,MAP,day,stop,warning,0
+gauss_rda,MAP,day,stop,warningLeft,10
+gauss_rda,MAP,day,stopLeft,go,3
+gauss_rda,MAP,day,stopLeft,goLeft,7
+gauss_rda,MAP,day,stopLeft,stop,335
+gauss_rda,MAP,day,stopLeft,stopLeft,228
+gauss_rda,MAP,day,stopLeft,warning,0
+gauss_rda,MAP,day,stopLeft,warningLeft,3
+gauss_rda,MAP,day,warning,go,1
+gauss_rda,MAP,day,warning,goLeft,2
+gauss_rda,MAP,day,warning,stop,0
+gauss_rda,MAP,day,warning,stopLeft,0
+gauss_rda,MAP,day,warning,warning,39
+gauss_rda,MAP,day,warning,warningLeft,42
+gauss_rda,MAP,day,warningLeft,go,0
+gauss_rda,MAP,day,warningLeft,goLeft,0
+gauss_rda,MAP,day,warningLeft,stop,0
+gauss_rda,MAP,day,warningLeft,stopLeft,4
+gauss_rda,MAP,day,warningLeft,warning,0
+gauss_rda,MAP,day,warningLeft,warningLeft,6
+gauss_rda,MAP,night,go,go,3218
+gauss_rda,MAP,night,go,goLeft,100
+gauss_rda,MAP,night,go,stop,1
+gauss_rda,MAP,night,go,stopLeft,2
+gauss_rda,MAP,night,go,warning,22
+gauss_rda,MAP,night,go,warningLeft,7
+gauss_rda,MAP,night,goLeft,go,71
+gauss_rda,MAP,night,goLeft,goLeft,42
+gauss_rda,MAP,night,goLeft,stop,0
+gauss_rda,MAP,night,goLeft,stopLeft,0
+gauss_rda,MAP,night,goLeft,warning,16
+gauss_rda,MAP,night,goLeft,warningLeft,7
+gauss_rda,MAP,night,stop,go,34
+gauss_rda,MAP,night,stop,goLeft,62
+gauss_rda,MAP,night,stop,stop,3560
+gauss_rda,MAP,night,stop,stopLeft,39
+gauss_rda,MAP,night,stop,warning,19
+gauss_rda,MAP,night,stop,warningLeft,87
+gauss_rda,MAP,night,stopLeft,go,1
+gauss_rda,MAP,night,stopLeft,goLeft,8
+gauss_rda,MAP,night,stopLeft,stop,400
+gauss_rda,MAP,night,stopLeft,stopLeft,10
+gauss_rda,MAP,night,stopLeft,warning,4
+gauss_rda,MAP,night,stopLeft,warningLeft,12
+gauss_rda,MAP,night,warning,go,14
+gauss_rda,MAP,night,warning,goLeft,10
+gauss_rda,MAP,night,warning,stop,3
+gauss_rda,MAP,night,warning,stopLeft,0
+gauss_rda,MAP,night,warning,warning,174
+gauss_rda,MAP,night,warning,warningLeft,2
+gauss_rda,MAP,night,warningLeft,go,0
+gauss_rda,MAP,night,warningLeft,goLeft,0
+gauss_rda,MAP,night,warningLeft,stop,0
+gauss_rda,MAP,night,warningLeft,stopLeft,0
+gauss_rda,MAP,night,warningLeft,warning,0
+gauss_rda,MAP,night,warningLeft,warningLeft,0
+logreg,min-risk (r→g 20),all,go,go,4256
+logreg,min-risk (r→g 20),all,go,goLeft,251
+logreg,min-risk (r→g 20),all,go,stop,70
+logreg,min-risk (r→g 20),all,go,stopLeft,40
+logreg,min-risk (r→g 20),all,go,warning,127
+logreg,min-risk (r→g 20),all,go,warningLeft,14
+logreg,min-risk (r→g 20),all,goLeft,go,132
+logreg,min-risk (r→g 20),all,goLeft,goLeft,96
+logreg,min-risk (r→g 20),all,goLeft,stop,3
+logreg,min-risk (r→g 20),all,goLeft,stopLeft,5
+logreg,min-risk (r→g 20),all,goLeft,warning,2
+logreg,min-risk (r→g 20),all,goLeft,warningLeft,7
+logreg,min-risk (r→g 20),all,stop,go,81
+logreg,min-risk (r→g 20),all,stop,goLeft,3
+logreg,min-risk (r→g 20),all,stop,stop,4782
+logreg,min-risk (r→g 20),all,stop,stopLeft,316
+logreg,min-risk (r→g 20),all,stop,warning,6
+logreg,min-risk (r→g 20),all,stop,warningLeft,3
+logreg,min-risk (r→g 20),all,stopLeft,go,8
+logreg,min-risk (r→g 20),all,stopLeft,goLeft,3
+logreg,min-risk (r→g 20),all,stopLeft,stop,668
+logreg,min-risk (r→g 20),all,stopLeft,stopLeft,329
+logreg,min-risk (r→g 20),all,stopLeft,warning,3
+logreg,min-risk (r→g 20),all,stopLeft,warningLeft,0
+logreg,min-risk (r→g 20),all,warning,go,9
+logreg,min-risk (r→g 20),all,warning,goLeft,2
+logreg,min-risk (r→g 20),all,warning,stop,34
+logreg,min-risk (r→g 20),all,warning,stopLeft,2
+logreg,min-risk (r→g 20),all,warning,warning,229
+logreg,min-risk (r→g 20),all,warning,warningLeft,11
+logreg,min-risk (r→g 20),all,warningLeft,go,0
+logreg,min-risk (r→g 20),all,warningLeft,goLeft,5
+logreg,min-risk (r→g 20),all,warningLeft,stop,0
+logreg,min-risk (r→g 20),all,warningLeft,stopLeft,3
+logreg,min-risk (r→g 20),all,warningLeft,warning,2
+logreg,min-risk (r→g 20),all,warningLeft,warningLeft,0
+logreg,min-risk (r→g 20),day,go,go,1068
+logreg,min-risk (r→g 20),day,go,goLeft,174
+logreg,min-risk (r→g 20),day,go,stop,41
+logreg,min-risk (r→g 20),day,go,stopLeft,32
+logreg,min-risk (r→g 20),day,go,warning,91
+logreg,min-risk (r→g 20),day,go,warningLeft,2
+logreg,min-risk (r→g 20),day,goLeft,go,63
+logreg,min-risk (r→g 20),day,goLeft,goLeft,37
+logreg,min-risk (r→g 20),day,goLeft,stop,2
+logreg,min-risk (r→g 20),day,goLeft,stopLeft,5
+logreg,min-risk (r→g 20),day,goLeft,warning,1
+logreg,min-risk (r→g 20),day,goLeft,warningLeft,1
+logreg,min-risk (r→g 20),day,stop,go,12
+logreg,min-risk (r→g 20),day,stop,goLeft,1
+logreg,min-risk (r→g 20),day,stop,stop,1241
+logreg,min-risk (r→g 20),day,stop,stopLeft,133
+logreg,min-risk (r→g 20),day,stop,warning,2
+logreg,min-risk (r→g 20),day,stop,warningLeft,1
+logreg,min-risk (r→g 20),day,stopLeft,go,3
+logreg,min-risk (r→g 20),day,stopLeft,goLeft,2
+logreg,min-risk (r→g 20),day,stopLeft,stop,417
+logreg,min-risk (r→g 20),day,stopLeft,stopLeft,154
+logreg,min-risk (r→g 20),day,stopLeft,warning,0
+logreg,min-risk (r→g 20),day,stopLeft,warningLeft,0
+logreg,min-risk (r→g 20),day,warning,go,1
+logreg,min-risk (r→g 20),day,warning,goLeft,2
+logreg,min-risk (r→g 20),day,warning,stop,2
+logreg,min-risk (r→g 20),day,warning,stopLeft,2
+logreg,min-risk (r→g 20),day,warning,warning,68
+logreg,min-risk (r→g 20),day,warning,warningLeft,9
+logreg,min-risk (r→g 20),day,warningLeft,go,0
+logreg,min-risk (r→g 20),day,warningLeft,goLeft,5
+logreg,min-risk (r→g 20),day,warningLeft,stop,0
+logreg,min-risk (r→g 20),day,warningLeft,stopLeft,3
+logreg,min-risk (r→g 20),day,warningLeft,warning,2
+logreg,min-risk (r→g 20),day,warningLeft,warningLeft,0
+logreg,min-risk (r→g 20),night,go,go,3188
+logreg,min-risk (r→g 20),night,go,goLeft,77
+logreg,min-risk (r→g 20),night,go,stop,29
+logreg,min-risk (r→g 20),night,go,stopLeft,8
+logreg,min-risk (r→g 20),night,go,warning,36
+logreg,min-risk (r→g 20),night,go,warningLeft,12
+logreg,min-risk (r→g 20),night,goLeft,go,69
+logreg,min-risk (r→g 20),night,goLeft,goLeft,59
+logreg,min-risk (r→g 20),night,goLeft,stop,1
+logreg,min-risk (r→g 20),night,goLeft,stopLeft,0
+logreg,min-risk (r→g 20),night,goLeft,warning,1
+logreg,min-risk (r→g 20),night,goLeft,warningLeft,6
+logreg,min-risk (r→g 20),night,stop,go,69
+logreg,min-risk (r→g 20),night,stop,goLeft,2
+logreg,min-risk (r→g 20),night,stop,stop,3541
+logreg,min-risk (r→g 20),night,stop,stopLeft,183
+logreg,min-risk (r→g 20),night,stop,warning,4
+logreg,min-risk (r→g 20),night,stop,warningLeft,2
+logreg,min-risk (r→g 20),night,stopLeft,go,5
+logreg,min-risk (r→g 20),night,stopLeft,goLeft,1
+logreg,min-risk (r→g 20),night,stopLeft,stop,251
+logreg,min-risk (r→g 20),night,stopLeft,stopLeft,175
+logreg,min-risk (r→g 20),night,stopLeft,warning,3
+logreg,min-risk (r→g 20),night,stopLeft,warningLeft,0
+logreg,min-risk (r→g 20),night,warning,go,8
+logreg,min-risk (r→g 20),night,warning,goLeft,0
+logreg,min-risk (r→g 20),night,warning,stop,32
+logreg,min-risk (r→g 20),night,warning,stopLeft,0
+logreg,min-risk (r→g 20),night,warning,warning,161
+logreg,min-risk (r→g 20),night,warning,warningLeft,2
+logreg,min-risk (r→g 20),night,warningLeft,go,0
+logreg,min-risk (r→g 20),night,warningLeft,goLeft,0
+logreg,min-risk (r→g 20),night,warningLeft,stop,0
+logreg,min-risk (r→g 20),night,warningLeft,stopLeft,0
+logreg,min-risk (r→g 20),night,warningLeft,warning,0
+logreg,min-risk (r→g 20),night,warningLeft,warningLeft,0
+knn,min-risk (r→g 20),all,go,go,4545
+knn,min-risk (r→g 20),all,go,goLeft,48
+knn,min-risk (r→g 20),all,go,stop,106
+knn,min-risk (r→g 20),all,go,stopLeft,23
+knn,min-risk (r→g 20),all,go,warning,34
+knn,min-risk (r→g 20),all,go,warningLeft,2
+knn,min-risk (r→g 20),all,goLeft,go,176
+knn,min-risk (r→g 20),all,goLeft,goLeft,43
+knn,min-risk (r→g 20),all,goLeft,stop,1
+knn,min-risk (r→g 20),all,goLeft,stopLeft,14
+knn,min-risk (r→g 20),all,goLeft,warning,9
+knn,min-risk (r→g 20),all,goLeft,warningLeft,2
+knn,min-risk (r→g 20),all,stop,go,6
+knn,min-risk (r→g 20),all,stop,goLeft,2
+knn,min-risk (r→g 20),all,stop,stop,4990
+knn,min-risk (r→g 20),all,stop,stopLeft,178
+knn,min-risk (r→g 20),all,stop,warning,15
+knn,min-risk (r→g 20),all,stop,warningLeft,0
+knn,min-risk (r→g 20),all,stopLeft,go,0
+knn,min-risk (r→g 20),all,stopLeft,goLeft,0
+knn,min-risk (r→g 20),all,stopLeft,stop,741
+knn,min-risk (r→g 20),all,stopLeft,stopLeft,269
+knn,min-risk (r→g 20),all,stopLeft,warning,1
+knn,min-risk (r→g 20),all,stopLeft,warningLeft,0
+knn,min-risk (r→g 20),all,warning,go,20
+knn,min-risk (r→g 20),all,warning,goLeft,0
+knn,min-risk (r→g 20),all,warning,stop,10
+knn,min-risk (r→g 20),all,warning,stopLeft,0
+knn,min-risk (r→g 20),all,warning,warning,246
+knn,min-risk (r→g 20),all,warning,warningLeft,11
+knn,min-risk (r→g 20),all,warningLeft,go,0
+knn,min-risk (r→g 20),all,warningLeft,goLeft,0
+knn,min-risk (r→g 20),all,warningLeft,stop,0
+knn,min-risk (r→g 20),all,warningLeft,stopLeft,6
+knn,min-risk (r→g 20),all,warningLeft,warning,0
+knn,min-risk (r→g 20),all,warningLeft,warningLeft,4
+knn,min-risk (r→g 20),day,go,go,1238
+knn,min-risk (r→g 20),day,go,goLeft,42
+knn,min-risk (r→g 20),day,go,stop,90
+knn,min-risk (r→g 20),day,go,stopLeft,19
+knn,min-risk (r→g 20),day,go,warning,18
+knn,min-risk (r→g 20),day,go,warningLeft,1
+knn,min-risk (r→g 20),day,goLeft,go,71
+knn,min-risk (r→g 20),day,goLeft,goLeft,25
+knn,min-risk (r→g 20),day,goLeft,stop,0
+knn,min-risk (r→g 20),day,goLeft,stopLeft,13
+knn,min-risk (r→g 20),day,goLeft,warning,0
+knn,min-risk (r→g 20),day,goLeft,warningLeft,0
+knn,min-risk (r→g 20),day,stop,go,1
+knn,min-risk (r→g 20),day,stop,goLeft,1
+knn,min-risk (r→g 20),day,stop,stop,1334
+knn,min-risk (r→g 20),day,stop,stopLeft,54
+knn,min-risk (r→g 20),day,stop,warning,0
+knn,min-risk (r→g 20),day,stop,warningLeft,0
+knn,min-risk (r→g 20),day,stopLeft,go,0
+knn,min-risk (r→g 20),day,stopLeft,goLeft,0
+knn,min-risk (r→g 20),day,stopLeft,stop,406
+knn,min-risk (r→g 20),day,stopLeft,stopLeft,170
+knn,min-risk (r→g 20),day,stopLeft,warning,0
+knn,min-risk (r→g 20),day,stopLeft,warningLeft,0
+knn,min-risk (r→g 20),day,warning,go,2
+knn,min-risk (r→g 20),day,warning,goLeft,0
+knn,min-risk (r→g 20),day,warning,stop,2
+knn,min-risk (r→g 20),day,warning,stopLeft,0
+knn,min-risk (r→g 20),day,warning,warning,69
+knn,min-risk (r→g 20),day,warning,warningLeft,11
+knn,min-risk (r→g 20),day,warningLeft,go,0
+knn,min-risk (r→g 20),day,warningLeft,goLeft,0
+knn,min-risk (r→g 20),day,warningLeft,stop,0
+knn,min-risk (r→g 20),day,warningLeft,stopLeft,6
+knn,min-risk (r→g 20),day,warningLeft,warning,0
+knn,min-risk (r→g 20),day,warningLeft,warningLeft,4
+knn,min-risk (r→g 20),night,go,go,3307
+knn,min-risk (r→g 20),night,go,goLeft,6
+knn,min-risk (r→g 20),night,go,stop,16
+knn,min-risk (r→g 20),night,go,stopLeft,4
+knn,min-risk (r→g 20),night,go,warning,16
+knn,min-risk (r→g 20),night,go,warningLeft,1
+knn,min-risk (r→g 20),night,goLeft,go,105
+knn,min-risk (r→g 20),night,goLeft,goLeft,18
+knn,min-risk (r→g 20),night,goLeft,stop,1
+knn,min-risk (r→g 20),night,goLeft,stopLeft,1
+knn,min-risk (r→g 20),night,goLeft,warning,9
+knn,min-risk (r→g 20),night,goLeft,warningLeft,2
+knn,min-risk (r→g 20),night,stop,go,5
+knn,min-risk (r→g 20),night,stop,goLeft,1
+knn,min-risk (r→g 20),night,stop,stop,3656
+knn,min-risk (r→g 20),night,stop,stopLeft,124
+knn,min-risk (r→g 20),night,stop,warning,15
+knn,min-risk (r→g 20),night,stop,warningLeft,0
+knn,min-risk (r→g 20),night,stopLeft,go,0
+knn,min-risk (r→g 20),night,stopLeft,goLeft,0
+knn,min-risk (r→g 20),night,stopLeft,stop,335
+knn,min-risk (r→g 20),night,stopLeft,stopLeft,99
+knn,min-risk (r→g 20),night,stopLeft,warning,1
+knn,min-risk (r→g 20),night,stopLeft,warningLeft,0
+knn,min-risk (r→g 20),night,warning,go,18
+knn,min-risk (r→g 20),night,warning,goLeft,0
+knn,min-risk (r→g 20),night,warning,stop,8
+knn,min-risk (r→g 20),night,warning,stopLeft,0
+knn,min-risk (r→g 20),night,warning,warning,177
+knn,min-risk (r→g 20),night,warning,warningLeft,0
+knn,min-risk (r→g 20),night,warningLeft,go,0
+knn,min-risk (r→g 20),night,warningLeft,goLeft,0
+knn,min-risk (r→g 20),night,warningLeft,stop,0
+knn,min-risk (r→g 20),night,warningLeft,stopLeft,0
+knn,min-risk (r→g 20),night,warningLeft,warning,0
+knn,min-risk (r→g 20),night,warningLeft,warningLeft,0
+svm,min-risk (r→g 20),all,go,go,4538
+svm,min-risk (r→g 20),all,go,goLeft,103
+svm,min-risk (r→g 20),all,go,stop,57
+svm,min-risk (r→g 20),all,go,stopLeft,5
+svm,min-risk (r→g 20),all,go,warning,50
+svm,min-risk (r→g 20),all,go,warningLeft,5
+svm,min-risk (r→g 20),all,goLeft,go,168
+svm,min-risk (r→g 20),all,goLeft,goLeft,63
+svm,min-risk (r→g 20),all,goLeft,stop,0
+svm,min-risk (r→g 20),all,goLeft,stopLeft,0
+svm,min-risk (r→g 20),all,goLeft,warning,5
+svm,min-risk (r→g 20),all,goLeft,warningLeft,9
+svm,min-risk (r→g 20),all,stop,go,27
+svm,min-risk (r→g 20),all,stop,goLeft,0
+svm,min-risk (r→g 20),all,stop,stop,4891
+svm,min-risk (r→g 20),all,stop,stopLeft,264
+svm,min-risk (r→g 20),all,stop,warning,6
+svm,min-risk (r→g 20),all,stop,warningLeft,3
+svm,min-risk (r→g 20),all,stopLeft,go,6
+svm,min-risk (r→g 20),all,stopLeft,goLeft,0
+svm,min-risk (r→g 20),all,stopLeft,stop,634
+svm,min-risk (r→g 20),all,stopLeft,stopLeft,370
+svm,min-risk (r→g 20),all,stopLeft,warning,1
+svm,min-risk (r→g 20),all,stopLeft,warningLeft,0
+svm,min-risk (r→g 20),all,warning,go,10
+svm,min-risk (r→g 20),all,warning,goLeft,0
+svm,min-risk (r→g 20),all,warning,stop,17
+svm,min-risk (r→g 20),all,warning,stopLeft,0
+svm,min-risk (r→g 20),all,warning,warning,249
+svm,min-risk (r→g 20),all,warning,warningLeft,11
+svm,min-risk (r→g 20),all,warningLeft,go,0
+svm,min-risk (r→g 20),all,warningLeft,goLeft,0
+svm,min-risk (r→g 20),all,warningLeft,stop,0
+svm,min-risk (r→g 20),all,warningLeft,stopLeft,0
+svm,min-risk (r→g 20),all,warningLeft,warning,1
+svm,min-risk (r→g 20),all,warningLeft,warningLeft,9
+svm,min-risk (r→g 20),day,go,go,1268
+svm,min-risk (r→g 20),day,go,goLeft,67
+svm,min-risk (r→g 20),day,go,stop,43
+svm,min-risk (r→g 20),day,go,stopLeft,4
+svm,min-risk (r→g 20),day,go,warning,24
+svm,min-risk (r→g 20),day,go,warningLeft,2
+svm,min-risk (r→g 20),day,goLeft,go,71
+svm,min-risk (r→g 20),day,goLeft,goLeft,36
+svm,min-risk (r→g 20),day,goLeft,stop,0
+svm,min-risk (r→g 20),day,goLeft,stopLeft,0
+svm,min-risk (r→g 20),day,goLeft,warning,0
+svm,min-risk (r→g 20),day,goLeft,warningLeft,2
+svm,min-risk (r→g 20),day,stop,go,21
+svm,min-risk (r→g 20),day,stop,goLeft,0
+svm,min-risk (r→g 20),day,stop,stop,1312
+svm,min-risk (r→g 20),day,stop,stopLeft,57
+svm,min-risk (r→g 20),day,stop,warning,0
+svm,min-risk (r→g 20),day,stop,warningLeft,0
+svm,min-risk (r→g 20),day,stopLeft,go,4
+svm,min-risk (r→g 20),day,stopLeft,goLeft,0
+svm,min-risk (r→g 20),day,stopLeft,stop,352
+svm,min-risk (r→g 20),day,stopLeft,stopLeft,220
+svm,min-risk (r→g 20),day,stopLeft,warning,0
+svm,min-risk (r→g 20),day,stopLeft,warningLeft,0
+svm,min-risk (r→g 20),day,warning,go,0
+svm,min-risk (r→g 20),day,warning,goLeft,0
+svm,min-risk (r→g 20),day,warning,stop,1
+svm,min-risk (r→g 20),day,warning,stopLeft,0
+svm,min-risk (r→g 20),day,warning,warning,75
+svm,min-risk (r→g 20),day,warning,warningLeft,8
+svm,min-risk (r→g 20),day,warningLeft,go,0
+svm,min-risk (r→g 20),day,warningLeft,goLeft,0
+svm,min-risk (r→g 20),day,warningLeft,stop,0
+svm,min-risk (r→g 20),day,warningLeft,stopLeft,0
+svm,min-risk (r→g 20),day,warningLeft,warning,1
+svm,min-risk (r→g 20),day,warningLeft,warningLeft,9
+svm,min-risk (r→g 20),night,go,go,3270
+svm,min-risk (r→g 20),night,go,goLeft,36
+svm,min-risk (r→g 20),night,go,stop,14
+svm,min-risk (r→g 20),night,go,stopLeft,1
+svm,min-risk (r→g 20),night,go,warning,26
+svm,min-risk (r→g 20),night,go,warningLeft,3
+svm,min-risk (r→g 20),night,goLeft,go,97
+svm,min-risk (r→g 20),night,goLeft,goLeft,27
+svm,min-risk (r→g 20),night,goLeft,stop,0
+svm,min-risk (r→g 20),night,goLeft,stopLeft,0
+svm,min-risk (r→g 20),night,goLeft,warning,5
+svm,min-risk (r→g 20),night,goLeft,warningLeft,7
+svm,min-risk (r→g 20),night,stop,go,6
+svm,min-risk (r→g 20),night,stop,goLeft,0
+svm,min-risk (r→g 20),night,stop,stop,3579
+svm,min-risk (r→g 20),night,stop,stopLeft,207
+svm,min-risk (r→g 20),night,stop,warning,6
+svm,min-risk (r→g 20),night,stop,warningLeft,3
+svm,min-risk (r→g 20),night,stopLeft,go,2
+svm,min-risk (r→g 20),night,stopLeft,goLeft,0
+svm,min-risk (r→g 20),night,stopLeft,stop,282
+svm,min-risk (r→g 20),night,stopLeft,stopLeft,150
+svm,min-risk (r→g 20),night,stopLeft,warning,1
+svm,min-risk (r→g 20),night,stopLeft,warningLeft,0
+svm,min-risk (r→g 20),night,warning,go,10
+svm,min-risk (r→g 20),night,warning,goLeft,0
+svm,min-risk (r→g 20),night,warning,stop,16
+svm,min-risk (r→g 20),night,warning,stopLeft,0
+svm,min-risk (r→g 20),night,warning,warning,174
+svm,min-risk (r→g 20),night,warning,warningLeft,3
+svm,min-risk (r→g 20),night,warningLeft,go,0
+svm,min-risk (r→g 20),night,warningLeft,goLeft,0
+svm,min-risk (r→g 20),night,warningLeft,stop,0
+svm,min-risk (r→g 20),night,warningLeft,stopLeft,0
+svm,min-risk (r→g 20),night,warningLeft,warning,0
+svm,min-risk (r→g 20),night,warningLeft,warningLeft,0
+rf,min-risk (r→g 20),all,go,go,4268
+rf,min-risk (r→g 20),all,go,goLeft,2
+rf,min-risk (r→g 20),all,go,stop,354
+rf,min-risk (r→g 20),all,go,stopLeft,80
+rf,min-risk (r→g 20),all,go,warning,53
+rf,min-risk (r→g 20),all,go,warningLeft,1
+rf,min-risk (r→g 20),all,goLeft,go,182
+rf,min-risk (r→g 20),all,goLeft,goLeft,6
+rf,min-risk (r→g 20),all,goLeft,stop,11
+rf,min-risk (r→g 20),all,goLeft,stopLeft,32
+rf,min-risk (r→g 20),all,goLeft,warning,14
+rf,min-risk (r→g 20),all,goLeft,warningLeft,0
+rf,min-risk (r→g 20),all,stop,go,0
+rf,min-risk (r→g 20),all,stop,goLeft,0
+rf,min-risk (r→g 20),all,stop,stop,5110
+rf,min-risk (r→g 20),all,stop,stopLeft,77
+rf,min-risk (r→g 20),all,stop,warning,4
+rf,min-risk (r→g 20),all,stop,warningLeft,0
+rf,min-risk (r→g 20),all,stopLeft,go,0
+rf,min-risk (r→g 20),all,stopLeft,goLeft,0
+rf,min-risk (r→g 20),all,stopLeft,stop,698
+rf,min-risk (r→g 20),all,stopLeft,stopLeft,312
+rf,min-risk (r→g 20),all,stopLeft,warning,1
+rf,min-risk (r→g 20),all,stopLeft,warningLeft,0
+rf,min-risk (r→g 20),all,warning,go,0
+rf,min-risk (r→g 20),all,warning,goLeft,0
+rf,min-risk (r→g 20),all,warning,stop,29
+rf,min-risk (r→g 20),all,warning,stopLeft,0
+rf,min-risk (r→g 20),all,warning,warning,258
+rf,min-risk (r→g 20),all,warning,warningLeft,0
+rf,min-risk (r→g 20),all,warningLeft,go,0
+rf,min-risk (r→g 20),all,warningLeft,goLeft,0
+rf,min-risk (r→g 20),all,warningLeft,stop,0
+rf,min-risk (r→g 20),all,warningLeft,stopLeft,7
+rf,min-risk (r→g 20),all,warningLeft,warning,1
+rf,min-risk (r→g 20),all,warningLeft,warningLeft,2
+rf,min-risk (r→g 20),day,go,go,1055
+rf,min-risk (r→g 20),day,go,goLeft,2
+rf,min-risk (r→g 20),day,go,stop,250
+rf,min-risk (r→g 20),day,go,stopLeft,77
+rf,min-risk (r→g 20),day,go,warning,23
+rf,min-risk (r→g 20),day,go,warningLeft,1
+rf,min-risk (r→g 20),day,goLeft,go,77
+rf,min-risk (r→g 20),day,goLeft,goLeft,0
+rf,min-risk (r→g 20),day,goLeft,stop,2
+rf,min-risk (r→g 20),day,goLeft,stopLeft,30
+rf,min-risk (r→g 20),day,goLeft,warning,0
+rf,min-risk (r→g 20),day,goLeft,warningLeft,0
+rf,min-risk (r→g 20),day,stop,go,0
+rf,min-risk (r→g 20),day,stop,goLeft,0
+rf,min-risk (r→g 20),day,stop,stop,1355
+rf,min-risk (r→g 20),day,stop,stopLeft,35
+rf,min-risk (r→g 20),day,stop,warning,0
+rf,min-risk (r→g 20),day,stop,warningLeft,0
+rf,min-risk (r→g 20),day,stopLeft,go,0
+rf,min-risk (r→g 20),day,stopLeft,goLeft,0
+rf,min-risk (r→g 20),day,stopLeft,stop,360
+rf,min-risk (r→g 20),day,stopLeft,stopLeft,216
+rf,min-risk (r→g 20),day,stopLeft,warning,0
+rf,min-risk (r→g 20),day,stopLeft,warningLeft,0
+rf,min-risk (r→g 20),day,warning,go,0
+rf,min-risk (r→g 20),day,warning,goLeft,0
+rf,min-risk (r→g 20),day,warning,stop,11
+rf,min-risk (r→g 20),day,warning,stopLeft,0
+rf,min-risk (r→g 20),day,warning,warning,73
+rf,min-risk (r→g 20),day,warning,warningLeft,0
+rf,min-risk (r→g 20),day,warningLeft,go,0
+rf,min-risk (r→g 20),day,warningLeft,goLeft,0
+rf,min-risk (r→g 20),day,warningLeft,stop,0
+rf,min-risk (r→g 20),day,warningLeft,stopLeft,7
+rf,min-risk (r→g 20),day,warningLeft,warning,1
+rf,min-risk (r→g 20),day,warningLeft,warningLeft,2
+rf,min-risk (r→g 20),night,go,go,3213
+rf,min-risk (r→g 20),night,go,goLeft,0
+rf,min-risk (r→g 20),night,go,stop,104
+rf,min-risk (r→g 20),night,go,stopLeft,3
+rf,min-risk (r→g 20),night,go,warning,30
+rf,min-risk (r→g 20),night,go,warningLeft,0
+rf,min-risk (r→g 20),night,goLeft,go,105
+rf,min-risk (r→g 20),night,goLeft,goLeft,6
+rf,min-risk (r→g 20),night,goLeft,stop,9
+rf,min-risk (r→g 20),night,goLeft,stopLeft,2
+rf,min-risk (r→g 20),night,goLeft,warning,14
+rf,min-risk (r→g 20),night,goLeft,warningLeft,0
+rf,min-risk (r→g 20),night,stop,go,0
+rf,min-risk (r→g 20),night,stop,goLeft,0
+rf,min-risk (r→g 20),night,stop,stop,3755
+rf,min-risk (r→g 20),night,stop,stopLeft,42
+rf,min-risk (r→g 20),night,stop,warning,4
+rf,min-risk (r→g 20),night,stop,warningLeft,0
+rf,min-risk (r→g 20),night,stopLeft,go,0
+rf,min-risk (r→g 20),night,stopLeft,goLeft,0
+rf,min-risk (r→g 20),night,stopLeft,stop,338
+rf,min-risk (r→g 20),night,stopLeft,stopLeft,96
+rf,min-risk (r→g 20),night,stopLeft,warning,1
+rf,min-risk (r→g 20),night,stopLeft,warningLeft,0
+rf,min-risk (r→g 20),night,warning,go,0
+rf,min-risk (r→g 20),night,warning,goLeft,0
+rf,min-risk (r→g 20),night,warning,stop,18
+rf,min-risk (r→g 20),night,warning,stopLeft,0
+rf,min-risk (r→g 20),night,warning,warning,185
+rf,min-risk (r→g 20),night,warning,warningLeft,0
+rf,min-risk (r→g 20),night,warningLeft,go,0
+rf,min-risk (r→g 20),night,warningLeft,goLeft,0
+rf,min-risk (r→g 20),night,warningLeft,stop,0
+rf,min-risk (r→g 20),night,warningLeft,stopLeft,0
+rf,min-risk (r→g 20),night,warningLeft,warning,0
+rf,min-risk (r→g 20),night,warningLeft,warningLeft,0
+gauss_rda,min-risk (r→g 20),all,go,go,4238
+gauss_rda,min-risk (r→g 20),all,go,goLeft,403
+gauss_rda,min-risk (r→g 20),all,go,stop,17
+gauss_rda,min-risk (r→g 20),all,go,stopLeft,9
+gauss_rda,min-risk (r→g 20),all,go,warning,32
+gauss_rda,min-risk (r→g 20),all,go,warningLeft,59
+gauss_rda,min-risk (r→g 20),all,goLeft,go,129
+gauss_rda,min-risk (r→g 20),all,goLeft,goLeft,83
+gauss_rda,min-risk (r→g 20),all,goLeft,stop,0
+gauss_rda,min-risk (r→g 20),all,goLeft,stopLeft,6
+gauss_rda,min-risk (r→g 20),all,goLeft,warning,17
+gauss_rda,min-risk (r→g 20),all,goLeft,warningLeft,10
+gauss_rda,min-risk (r→g 20),all,stop,go,47
+gauss_rda,min-risk (r→g 20),all,stop,goLeft,39
+gauss_rda,min-risk (r→g 20),all,stop,stop,4799
+gauss_rda,min-risk (r→g 20),all,stop,stopLeft,180
+gauss_rda,min-risk (r→g 20),all,stop,warning,20
+gauss_rda,min-risk (r→g 20),all,stop,warningLeft,106
+gauss_rda,min-risk (r→g 20),all,stopLeft,go,4
+gauss_rda,min-risk (r→g 20),all,stopLeft,goLeft,7
+gauss_rda,min-risk (r→g 20),all,stopLeft,stop,737
+gauss_rda,min-risk (r→g 20),all,stopLeft,stopLeft,240
+gauss_rda,min-risk (r→g 20),all,stopLeft,warning,4
+gauss_rda,min-risk (r→g 20),all,stopLeft,warningLeft,19
+gauss_rda,min-risk (r→g 20),all,warning,go,14
+gauss_rda,min-risk (r→g 20),all,warning,goLeft,11
+gauss_rda,min-risk (r→g 20),all,warning,stop,4
+gauss_rda,min-risk (r→g 20),all,warning,stopLeft,1
+gauss_rda,min-risk (r→g 20),all,warning,warning,213
+gauss_rda,min-risk (r→g 20),all,warning,warningLeft,44
+gauss_rda,min-risk (r→g 20),all,warningLeft,go,0
+gauss_rda,min-risk (r→g 20),all,warningLeft,goLeft,0
+gauss_rda,min-risk (r→g 20),all,warningLeft,stop,0
+gauss_rda,min-risk (r→g 20),all,warningLeft,stopLeft,4
+gauss_rda,min-risk (r→g 20),all,warningLeft,warning,0
+gauss_rda,min-risk (r→g 20),all,warningLeft,warningLeft,6
+gauss_rda,min-risk (r→g 20),day,go,go,1021
+gauss_rda,min-risk (r→g 20),day,go,goLeft,305
+gauss_rda,min-risk (r→g 20),day,go,stop,16
+gauss_rda,min-risk (r→g 20),day,go,stopLeft,6
+gauss_rda,min-risk (r→g 20),day,go,warning,9
+gauss_rda,min-risk (r→g 20),day,go,warningLeft,51
+gauss_rda,min-risk (r→g 20),day,goLeft,go,58
+gauss_rda,min-risk (r→g 20),day,goLeft,goLeft,43
+gauss_rda,min-risk (r→g 20),day,goLeft,stop,0
+gauss_rda,min-risk (r→g 20),day,goLeft,stopLeft,6
+gauss_rda,min-risk (r→g 20),day,goLeft,warning,0
+gauss_rda,min-risk (r→g 20),day,goLeft,warningLeft,2
+gauss_rda,min-risk (r→g 20),day,stop,go,20
+gauss_rda,min-risk (r→g 20),day,stop,goLeft,3
+gauss_rda,min-risk (r→g 20),day,stop,stop,1218
+gauss_rda,min-risk (r→g 20),day,stop,stopLeft,138
+gauss_rda,min-risk (r→g 20),day,stop,warning,0
+gauss_rda,min-risk (r→g 20),day,stop,warningLeft,11
+gauss_rda,min-risk (r→g 20),day,stopLeft,go,3
+gauss_rda,min-risk (r→g 20),day,stopLeft,goLeft,4
+gauss_rda,min-risk (r→g 20),day,stopLeft,stop,336
+gauss_rda,min-risk (r→g 20),day,stopLeft,stopLeft,229
+gauss_rda,min-risk (r→g 20),day,stopLeft,warning,0
+gauss_rda,min-risk (r→g 20),day,stopLeft,warningLeft,4
+gauss_rda,min-risk (r→g 20),day,warning,go,1
+gauss_rda,min-risk (r→g 20),day,warning,goLeft,2
+gauss_rda,min-risk (r→g 20),day,warning,stop,0
+gauss_rda,min-risk (r→g 20),day,warning,stopLeft,0
+gauss_rda,min-risk (r→g 20),day,warning,warning,39
+gauss_rda,min-risk (r→g 20),day,warning,warningLeft,42
+gauss_rda,min-risk (r→g 20),day,warningLeft,go,0
+gauss_rda,min-risk (r→g 20),day,warningLeft,goLeft,0
+gauss_rda,min-risk (r→g 20),day,warningLeft,stop,0
+gauss_rda,min-risk (r→g 20),day,warningLeft,stopLeft,4
+gauss_rda,min-risk (r→g 20),day,warningLeft,warning,0
+gauss_rda,min-risk (r→g 20),day,warningLeft,warningLeft,6
+gauss_rda,min-risk (r→g 20),night,go,go,3217
+gauss_rda,min-risk (r→g 20),night,go,goLeft,98
+gauss_rda,min-risk (r→g 20),night,go,stop,1
+gauss_rda,min-risk (r→g 20),night,go,stopLeft,3
+gauss_rda,min-risk (r→g 20),night,go,warning,23
+gauss_rda,min-risk (r→g 20),night,go,warningLeft,8
+gauss_rda,min-risk (r→g 20),night,goLeft,go,71
+gauss_rda,min-risk (r→g 20),night,goLeft,goLeft,40
+gauss_rda,min-risk (r→g 20),night,goLeft,stop,0
+gauss_rda,min-risk (r→g 20),night,goLeft,stopLeft,0
+gauss_rda,min-risk (r→g 20),night,goLeft,warning,17
+gauss_rda,min-risk (r→g 20),night,goLeft,warningLeft,8
+gauss_rda,min-risk (r→g 20),night,stop,go,27
+gauss_rda,min-risk (r→g 20),night,stop,goLeft,36
+gauss_rda,min-risk (r→g 20),night,stop,stop,3581
+gauss_rda,min-risk (r→g 20),night,stop,stopLeft,42
+gauss_rda,min-risk (r→g 20),night,stop,warning,20
+gauss_rda,min-risk (r→g 20),night,stop,warningLeft,95
+gauss_rda,min-risk (r→g 20),night,stopLeft,go,1
+gauss_rda,min-risk (r→g 20),night,stopLeft,goLeft,3
+gauss_rda,min-risk (r→g 20),night,stopLeft,stop,401
+gauss_rda,min-risk (r→g 20),night,stopLeft,stopLeft,11
+gauss_rda,min-risk (r→g 20),night,stopLeft,warning,4
+gauss_rda,min-risk (r→g 20),night,stopLeft,warningLeft,15
+gauss_rda,min-risk (r→g 20),night,warning,go,13
+gauss_rda,min-risk (r→g 20),night,warning,goLeft,9
+gauss_rda,min-risk (r→g 20),night,warning,stop,4
+gauss_rda,min-risk (r→g 20),night,warning,stopLeft,1
+gauss_rda,min-risk (r→g 20),night,warning,warning,174
+gauss_rda,min-risk (r→g 20),night,warning,warningLeft,2
+gauss_rda,min-risk (r→g 20),night,warningLeft,go,0
+gauss_rda,min-risk (r→g 20),night,warningLeft,goLeft,0
+gauss_rda,min-risk (r→g 20),night,warningLeft,stop,0
+gauss_rda,min-risk (r→g 20),night,warningLeft,stopLeft,0
+gauss_rda,min-risk (r→g 20),night,warningLeft,warning,0
+gauss_rda,min-risk (r→g 20),night,warningLeft,warningLeft,0

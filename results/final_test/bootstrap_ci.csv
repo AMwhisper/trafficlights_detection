@@ -1,0 +1,23 @@
+data,model_a,model_b,metric,estimate,ci95_low,ci95_high,share_resamples_a_better,n_boot
+"test, moving-block bootstrap (25 frames, within sequence)",gauss_rda,svm,macro_f1,-0.13401479912968306,-0.1769819644306997,-0.05398311468103204,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",gauss_rda,svm,accuracy,-0.048861067640410316,-0.0629242669435806,-0.0339471457065154,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,knn,macro_f1,-0.07868779472404652,-0.13672785181999283,-0.007416083532581661,0.0115,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,knn,accuracy,-0.03894974786993566,-0.0536466732197828,-0.02495916144331144,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,svm,macro_f1,-0.1212057421559064,-0.18496861824711752,-0.03450560250606883,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,svm,accuracy,-0.036341505825073894,-0.050085127770988225,-0.02496385420015332,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,rf,macro_f1,-0.09204553685166228,-0.1349523407615137,-0.01480824703918948,0.004,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,rf,accuracy,-0.05833768040340814,-0.07637482230545393,-0.04207650013211591,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,gauss_rda,macro_f1,0.012809056973776656,-0.028702500421977417,0.05255523680377327,0.6825,2000
+"test, moving-block bootstrap (25 frames, within sequence)",logreg,gauss_rda,accuracy,0.012519561815336422,-0.0025476164773723248,0.024205980800147384,0.944,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,svm,macro_f1,-0.04251794743185988,-0.08186916609651401,0.013226866821567412,0.045,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,svm,accuracy,0.002608242044861764,-0.006993661978135257,0.010947139229708983,0.6555,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,rf,macro_f1,-0.013357742127615757,-0.0556033459292456,0.04074261028636446,0.3255,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,rf,accuracy,-0.019387932533472485,-0.030853995612060096,-0.009497719575897715,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,gauss_rda,macro_f1,0.09149685169782318,0.03291587955505841,0.12778972484840395,1.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",knn,gauss_rda,accuracy,0.05146930968527208,0.03661269097230515,0.06378785860200727,1.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",svm,rf,macro_f1,0.029160205304244124,-0.01908537977061748,0.07980773024427656,0.8505,2000
+"test, moving-block bootstrap (25 frames, within sequence)",svm,rf,accuracy,-0.02199617457833425,-0.032621419872720055,-0.01179835174441524,0.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",rf,gauss_rda,macro_f1,0.10485459382543894,0.04048751119913213,0.13925005702079502,1.0,2000
+"test, moving-block bootstrap (25 frames, within sequence)",rf,gauss_rda,accuracy,0.07085724221874456,0.05406363116089372,0.08661398946042806,1.0,2000
+"training OOF, clip-level bootstrap (18 clips, within day/night)",gauss_rda,svm,macro_f1,0.037688029446667604,-0.060893707482509794,0.11377777110463247,0.7625,2000
+"training OOF, clip-level bootstrap (18 clips, within day/night)",gauss_rda,svm,accuracy,0.019245573518090864,-0.06156485545730759,0.09746836173382423,0.641,2000

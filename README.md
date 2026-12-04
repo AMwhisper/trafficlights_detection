@@ -22,11 +22,14 @@ trafficlights_detection/
 │   ├── annotations_clean.csv      # cleaned training labels + fixed CV folds (tracked by git)
 │   └── annotations_test.csv       # cleaned test labels, no folds (tracked by git)
 ├── results/                       # result tables and out-of-fold posteriors (oof_*.npz);
-│                                  #   cv_cache/ is a local run cache (NOT tracked by git)
+│   │                              #   cv_cache/ is a local run cache (NOT tracked by git)
+│   ├── frozen_configs.json        # the five frozen configurations (single source of truth for the test run)
+│   └── final_test/                # one-time test evaluation: metrics, predictions, figures, run_info.json
 ├── src/
 │   ├── evaluation/                # shared scoring code (Python package)
 │   │   ├── evaluate.py            # metrics, error decomposition, loss matrix, minimum-risk rule
-│   │   └── cv_runner.py           # load_data, build_pipeline, run_cv, pooled_metrics, save_oof
+│   │   ├── cv_runner.py           # load_data, build_pipeline, run_cv, pooled_metrics, save_oof
+│   │   └── holdout.py             # test evaluation: frozen models, metrics, McNemar, Holm, bootstraps
 │   ├── models/                    # classifiers (Python package)
 │   │   ├── gaussian_model.py      # Gaussian class-conditional classifier (full/diag/shrinkage/RDA, ...)
 │   │   └── gmm_model.py           # per-class GMM classifier
@@ -38,7 +41,8 @@ trafficlights_detection/
 │   ├── experiments/
 │   │   ├── 01_pca_study.ipynb     # PCA study
 │   │   ├── 02_generative_models.ipynb  # Gaussian / RDA / GMM, minimum-risk, error analysis
-│   │   └── discriminative_models.ipynb # tuned LR / k-NN / SVM / RF, comparison, minimum-risk
+│   │   ├── discriminative_models.ipynb # tuned LR / k-NN / SVM / RF, comparison, minimum-risk
+│   │   └── final_test.ipynb       # one-time evaluation of the frozen models on the test sequences
 │   └── archive/                   # superseded early experiments, kept for the record
 │       ├── baseline.ipynb         # color histogram + logistic regression baseline
 │       └── color_position.ipynb   # feature experiment: color + position
@@ -169,6 +173,16 @@ Logistic regression, k-NN, SVM and random forest, each tuned through the shared 
 4. **Probability quality** (log loss, Brier, reliability), with the log-loss evidence for the per-family correction rule.
 5. **Minimum-risk** sweep over the red → green cost (`results/minrisk_sweep_all_models.csv`) and error analysis of the best discriminative model (day/night, box height, agreement with the generative model).
 
+### `src/experiments/final_test.ipynb`
+
+The one-time evaluation of the five frozen configurations on the test sequences. Its protocol was committed before the run (pre-registration, commit `542a2f7`):
+
+1. Models are built only from `results/frozen_configs.json` and fitted once on all 10,392 training samples. Logistic regression's posterior is prior-corrected with the training prior, never the test prior.
+2. **Run-once guard**: the notebook stops if `results/final_test/` exists, unless `FORCE_RERUN = True` is set with a reason (allowed only to fix a bug; the old run is kept and the rerun is recorded in `run_info.json`). It also refuses to run while the pre-registered files have uncommitted changes.
+3. Data checks (same feature names and pipeline parameters as the training package, 797 columns, row counts, class order).
+4. Decisions: empirical-prior MAP (primary) and minimum-risk with red → green cost 20. Metrics with the same code as in cross-validation, overall, day vs. night and per sequence, plus a table of cross-validation vs. test.
+5. Significance: primary pair Gaussian RDA vs. SVM, the other nine pairs Holm-corrected; exact McNemar (assumes independent samples), 95% intervals from a moving-block bootstrap within each sequence (25 consecutive frames, 2,000 resamples), and a clip-level bootstrap on the training out-of-fold predictions for the primary pair.
+
 ## Results So Far
 
 Logistic regression (`StandardScaler`, `class_weight="balanced"`), pooled out-of-fold over the fixed 5 folds of the 18 training clips:
@@ -233,7 +247,44 @@ The same posteriors decided under uniform priors instead of the empirical priors
 
 Uniform priors raise the recall of the rare arrow classes for every model, but for these five configurations they lower macro-F1 and accuracy, by an amount that depends on the model. It is a decision-threshold effect, reported separately and not used for model selection.
 
-The test features have been extracted (`test_features.ipynb`), but no model has been evaluated on the test sequences yet.
+### Test results (one-time evaluation)
+
+Run once on Dec 4, 2026 from commit `542a2f7` with `frozen_configs.json` sha256 `e22e646c…`, not forced (`results/final_test/run_info.json`). The analysis is descriptive only: no configuration, threshold or model choice was changed after the run.
+
+Overall, 11,502 test crops (`results/final_test/metrics_overall.csv`):
+
+| Model | Macro-F1 | Macro-F1 w/o warningLeft | Balanced acc. | Accuracy | Color error | Shape error | Red → green | Red → green, min-risk (cost 20) |
+|---|---|---|---|---|---|---|---|---|
+| Logistic regression | 0.537 | 0.644 | 0.556 | 0.843 | 3.7% | 12.0% | 2.16% | 1.53% |
+| k-NN | 0.616 | 0.675 | 0.605 | 0.882 | 1.8% | 10.0% | **0.94%** | 0.13% |
+| SVM | **0.658** | **0.695** | **0.716** | 0.879 | 1.8% | 10.3% | 1.55% | 0.53% |
+| Random forest | 0.629 | 0.688 | 0.578 | **0.901** | **1.5%** | **8.4%** | 1.79% | **0.00%** |
+| Gaussian RDA | 0.524 | 0.619 | 0.622 | 0.830 | 4.0% | 13.0% | 2.43% | 1.56% |
+
+Cross-validation vs. test, macro-F1 (rank): Gaussian RDA 0.700 (1) → 0.524 (5); SVM 0.662 (2) → 0.658 (1); logistic regression 0.639 (3) → 0.537 (4); k-NN 0.617 (4) → 0.616 (3); random forest 0.594 (5) → 0.629 (2).
+
+Total error by condition and sequence (MAP; `results/final_test/metrics_by_subset_map.csv`):
+
+| Subset | n | LR | k-NN | SVM | RF | RDA |
+|---|---|---|---|---|---|---|
+| Day | 3,577 | 27.7% | 19.0% | 18.4% | 17.0% | 28.8% |
+| Night | 7,925 | 10.3% | 8.6% | 9.2% | 6.7% | 11.6% |
+| daySequence1 | 1,595 | 23.1% | 8.5% | 10.3% | 7.1% | 28.7% |
+| daySequence2 | 1,982 | 31.4% | 27.4% | 24.8% | 25.0% | 28.9% |
+| nightSequence1 | 3,709 | 8.7% | 8.4% | 7.3% | 5.2% | 9.7% |
+| nightSequence2 | 4,216 | 11.7% | 8.8% | 11.0% | 8.0% | 13.3% |
+
+Significance (MAP; `results/final_test/significance.csv`, `bootstrap_ci.csv`):
+
+- **Primary pair, SVM vs. Gaussian RDA.** On the test set the SVM is right where RDA is wrong on 963 crops, the reverse on 401 (exact McNemar p ≈ 1e-53). Moving-block bootstrap, SVM − RDA: macro-F1 +0.134 (95% CI 0.054 to 0.177), accuracy +0.049 (0.034 to 0.063). In cross-validation the same pair was not distinguishable: RDA − SVM macro-F1 +0.038 (clip-level bootstrap, 95% CI −0.061 to 0.114).
+- **Secondary pairs** (Holm): McNemar rejects for every pair except k-NN vs. SVM (p = 0.30), but McNemar ignores the dependence between consecutive frames. By the block bootstrap the macro-F1 difference is clearly non-zero only for the pairs that involve the two weakest test models: LR vs. k-NN, SVM and RF, and RDA vs. k-NN, RF (and SVM). For LR vs. RDA, k-NN vs. SVM, k-NN vs. RF and SVM vs. RF the macro-F1 interval contains 0.
+
+Observations (descriptive):
+
+- The ranking changed. Gaussian RDA, first in cross-validation, is last on the test set; the SVM is the most stable model (0.662 → 0.658). The test set is 69% night (training 27%), but RDA's drop is concentrated in the **day** sequences (28.8% error vs. 9.0% on the training day clips), not in the night.
+- Every model's red → green rate is higher on the test set than in cross-validation (0.9–2.4% vs. 0.1–0.7%), and color errors rise from ≤1.3% to 1.5–4.0%. Minimum-risk decisions (cost 20) lower red → green for every model, to 0.00% for the random forest, at a cost in macro-F1 that is largest for the random forest (0.629 → 0.571; SVM 0.658 → 0.638, k-NN 0.616 → 0.597).
+- `daySequence2` is the hardest sequence for every model (25–31% error).
+- warningLeft has 10 test samples, all in `daySequence1`; recall SVM 9/10, RDA 6/10, k-NN 4/10, RF 2/10, LR 0/10. Six-class macro-F1 depends strongly on these 10 crops; without warningLeft the order is SVM, RF, k-NN, LR, RDA.
 
 ## Project Timeline
 
@@ -243,7 +294,7 @@ The test features have been extracted (`test_features.ipynb`), but no model has 
 | Oct 18 – Oct 25 | Data exploration, literature review, quick baseline | Done |
 | Oct 26 – Nov 8 | Crop pipeline, clip-level splits, feature extraction, evaluation framework | Done |
 | Nov 9 – Nov 22 | Generative and discriminative models | Done |
-| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | Analysis done; configurations frozen; final test evaluation next |
+| Nov 23 – Dec 4 | PCA, minimum-risk analysis, error decomposition, day/night analysis, final test evaluation | Done (test run on Dec 4) |
 | Dec 5 – Dec 12 | Final report and code release | |
 
 ## References

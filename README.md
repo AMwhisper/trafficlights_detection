@@ -42,7 +42,9 @@ trafficlights_detection/
 │   │   ├── 01_pca_study.ipynb     # PCA study
 │   │   ├── 02_generative_models.ipynb  # Gaussian / RDA / GMM, minimum-risk, error analysis
 │   │   ├── discriminative_models.ipynb # tuned LR / k-NN / SVM / RF, comparison, minimum-risk
-│   │   └── final_test.ipynb       # one-time evaluation of the frozen models on the test sequences
+│   │   ├── final_test.ipynb       # one-time evaluation of the frozen models on the test sequences
+│   │   ├── test_diagnostics.ipynb # descriptive analyses of the saved test predictions
+│   │   └── svm_large_box_analysis.ipynb  # SVM errors on the largest boxes (training OOF only)
 │   └── archive/                   # superseded early experiments, kept for the record
 │       ├── baseline.ipynb         # color histogram + logistic regression baseline
 │       └── color_position.ipynb   # feature experiment: color + position
@@ -183,6 +185,17 @@ The one-time evaluation of the five frozen configurations on the test sequences.
 4. Decisions: empirical-prior MAP (primary) and minimum-risk with red → green cost 20. Metrics with the same code as in cross-validation, overall, day vs. night and per sequence, plus a table of cross-validation vs. test.
 5. Significance: primary pair Gaussian RDA vs. SVM, the other nine pairs Holm-corrected; exact McNemar (assumes independent samples), 95% intervals from a moving-block bootstrap within each sequence (25 consecutive frames, 2,000 resamples), and a clip-level bootstrap on the training out-of-fold predictions for the primary pair.
 
+### `src/experiments/test_diagnostics.ipynb`
+
+Descriptive analyses of the **saved** test predictions of the one-time run; nothing is refitted and no configuration or decision rule is changed.
+
+1. Per-sequence errors of the five models (total, color, shape, red → green; MAP and minimum-risk) → `results/final_test/per_sequence_errors.csv`.
+2. **Oracle-prior diagnostic**: the posteriors are rescaled from the training class prior to the test class proportions (p ∝ p × test prior / training prior). It uses the test labels, so it is *not* a test result; it only measures how much of the test error the class-prior shift explains → `results/final_test/prior_shift_diagnostic.csv`.
+
+### `src/experiments/svm_large_box_analysis.ipynb`
+
+Uses only the out-of-fold predictions on the 18 training clips. It breaks down the SVM's errors in the largest box-height bin (76–190 px) by clip, class and true → predicted pair, compares them with Gaussian RDA, and shows the misclassified patches.
+
 ## Results So Far
 
 Logistic regression (`StandardScaler`, `class_weight="balanced"`), pooled out-of-fold over the fixed 5 folds of the 18 training clips:
@@ -232,6 +245,7 @@ Pooled out-of-fold over the fixed 5 folds, empirical-prior MAP decisions (`resul
 - Gaussian RDA has the best pooled macro-F1 and the lowest shape error, but its per-fold macro-F1 varies much more. By fold mean, RDA and the RBF SVM are tied; the gaps between families are smaller than the fold-to-fold spread.
 - The minimum-risk rule with red → green cost 20 lowers the red → green rate of every model at a cost of at most 0.8 points of accuracy (random forest; it loses 5 points at cost 50).
 - Under the empirical-prior decision, the grid extension left every optimum inside its grid. An earlier run of the same extension that used each model's *native* decision (argmax of the balanced posterior for LR and weighted RF) drifted to configurations that shift decisions towards the rare classes (LR `C=0.0001`, weighted RF with leaf 25); that record is kept in `results/grid_extension_log_native_decision.csv` and is the reason all models are compared under one decision rule.
+- By box height, the SVM has 31.5% error on the largest boxes (76–190 px) vs. 5.4% for RDA. This is one physical light, not a size effect (`svm_large_box_analysis.ipynb`): 469 of the 1,700 boxes in that bin are a single stationary red-arrow light in `dayClip5` (one box per frame, the vehicle waiting at the intersection), which the SVM labels `stop` in 468 frames while RDA gets 466 right. Without it, the bin's error is 5.4% for the SVM and 7.2% for RDA. Because consecutive frames are near-duplicates, one light can dominate a per-bin or per-class error rate.
 
 ### Decision-threshold effect
 
@@ -285,6 +299,13 @@ Observations (descriptive):
 - Every model's red → green rate is higher on the test set than in cross-validation (0.9–2.4% vs. 0.1–0.7%), and color errors rise from ≤1.3% to 1.5–4.0%. Minimum-risk decisions (cost 20) lower red → green for every model, to 0.00% for the random forest, at a cost in macro-F1 that is largest for the random forest (0.629 → 0.571; SVM 0.658 → 0.638, k-NN 0.616 → 0.597).
 - `daySequence2` is the hardest sequence for every model (25–31% error).
 - warningLeft has 10 test samples, all in `daySequence1`; recall SVM 9/10, RDA 6/10, k-NN 4/10, RF 2/10, LR 0/10. Six-class macro-F1 depends strongly on these 10 crops; without warningLeft the order is SVM, RF, k-NN, LR, RDA.
+
+### Test diagnostics (descriptive, after the run)
+
+From `test_diagnostics.ipynb`; no model or rule was changed.
+
+- The day errors are mostly **shape** errors: on `daySequence2` every model has 23–29% shape error; on `daySequence1` Gaussian RDA has 22.3% shape error against 0.6–5.1% for RF, SVM and k-NN. RDA's most frequent day errors are stopLeft → stop (335), go → goLeft (309) and stop → stopLeft (135).
+- **Oracle-prior diagnostic** (uses test labels, not a test result). The class proportions differ between training and test (warningLeft 0.58% vs. 0.09%, stopLeft 14.9% vs. 8.8%, stop 35.4% vs. 45.1%). Rescaling the posteriors to the test proportions barely changes Gaussian RDA (macro-F1 0.524 → 0.528, day error 28.8% → 28.2%), so the class-prior shift does not explain its drop on the test set. For the other models the effect goes both ways (SVM 0.658 → 0.677, RF 0.629 → 0.533, k-NN 0.616 → 0.548).
 
 ## Project Timeline
 

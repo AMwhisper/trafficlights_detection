@@ -235,10 +235,10 @@ Pooled out-of-fold over the fixed 5 folds, empirical-prior MAP decisions (`resul
 
 | Model | Macro-F1 | Fold mean ± std | Color error | Shape error | Red → green | Red → green, min-risk (cost 20) |
 |---|---|---|---|---|---|---|
-| Logistic regression | 0.639 | 0.603 ± 0.062 | 1.3% | 11.8% | 0.65% | 0.34% |
+| Logistic regression | 0.639 | 0.602 ± 0.062 | 1.3% | 11.8% | 0.65% | 0.34% |
 | k-NN | 0.617 | 0.574 ± 0.073 | 1.0% | 10.7% | 0.11% | 0.02% |
 | SVM | 0.662 | **0.632 ± 0.054** | 0.8% | 10.5% | 0.15% | 0.04% |
-| Random forest | 0.594 | 0.560 ± 0.091 | **0.6%** | 10.0% | 0.25% | 0.00% |
+| Random forest | 0.594 | 0.560 ± 0.091 | **0.6%** | 9.9% | 0.25% | 0.00% |
 | Gaussian RDA (generative) | **0.700** | 0.625 ± 0.148 | 1.2% | **8.1%** | 0.11% | 0.08% |
 
 - Each row is the best of its own grid on the same folds, which is slightly optimistic for every family; the unbiased comparison is the one-time test evaluation.
@@ -255,9 +255,9 @@ The same posteriors decided under uniform priors instead of the empirical priors
 |---|---|---|---|---|
 | Logistic regression | 0.639 → 0.631 | 0.869 → 0.848 | 0.28 → 0.53 | 0.25 → 0.32 |
 | k-NN | 0.617 → 0.551 | 0.883 → 0.777 | 0.21 → 0.65 | 0.07 → 0.35 |
-| SVM | 0.662 → 0.647 | 0.888 → 0.857 | 0.31 → 0.64 | 0.20 → 0.47 |
+| SVM | 0.662 → 0.646 | 0.888 → 0.857 | 0.31 → 0.64 | 0.20 → 0.47 |
 | Random forest | 0.594 → 0.511 | 0.894 → 0.629 | 0.07 → 0.63 | 0.00 → 0.52 |
-| Gaussian RDA | 0.700 → 0.674 | 0.907 → 0.871 | 0.54 → 0.71 | 0.32 → 0.45 |
+| Gaussian RDA | 0.700 → 0.673 | 0.907 → 0.871 | 0.54 → 0.71 | 0.32 → 0.45 |
 
 Uniform priors raise the recall of the rare arrow classes for every model, but for these five configurations they lower macro-F1 and accuracy, by an amount that depends on the model. It is a decision-threshold effect, reported separately and not used for model selection.
 
@@ -285,7 +285,7 @@ Total error by condition and sequence (MAP; `results/final_test/metrics_by_subse
 | Night | 7,925 | 10.3% | 8.6% | 9.2% | 6.7% | 11.6% |
 | daySequence1 | 1,595 | 23.1% | 8.5% | 10.3% | 7.1% | 28.7% |
 | daySequence2 | 1,982 | 31.4% | 27.4% | 24.8% | 25.0% | 28.9% |
-| nightSequence1 | 3,709 | 8.7% | 8.4% | 7.3% | 5.2% | 9.7% |
+| nightSequence1 | 3,709 | 8.7% | 8.4% | 7.3% | 5.1% | 9.7% |
 | nightSequence2 | 4,216 | 11.7% | 8.8% | 11.0% | 8.0% | 13.3% |
 
 Significance (MAP; `results/final_test/significance.csv`, `bootstrap_ci.csv`):
@@ -305,7 +305,7 @@ Observations (descriptive):
 From `test_diagnostics.ipynb`; no model or rule was changed.
 
 - The day errors are mostly **shape** errors: on `daySequence2` every model has 23–29% shape error; on `daySequence1` Gaussian RDA has 22.3% shape error against 0.6–5.1% for RF, SVM and k-NN. RDA's most frequent day errors are stopLeft → stop (335), go → goLeft (309) and stop → stopLeft (135).
-- **Oracle-prior diagnostic** (uses test labels, not a test result). The class proportions differ between training and test (warningLeft 0.58% vs. 0.09%, stopLeft 14.9% vs. 8.8%, stop 35.4% vs. 45.1%). Rescaling the posteriors to the test proportions barely changes Gaussian RDA (macro-F1 0.524 → 0.528, day error 28.8% → 28.2%), so the class-prior shift does not explain its drop on the test set. For the other models the effect goes both ways (SVM 0.658 → 0.677, RF 0.629 → 0.533, k-NN 0.616 → 0.548).
+- **Oracle-prior diagnostic** (uses test labels, not a test result). The class proportions differ between training and test (warningLeft 0.58% vs. 0.09%, stopLeft 14.9% vs. 8.8%, stop 35.4% vs. 45.1%). Rescaling the posteriors to the test proportions barely changes Gaussian RDA (macro-F1 0.524 → 0.527, day error 28.8% → 28.2%), so the class-prior shift does not explain its drop on the test set. For the other models the effect goes both ways (SVM 0.658 → 0.677, RF 0.629 → 0.533, k-NN 0.616 → 0.548).
 
 ## Project Timeline
 

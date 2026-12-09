@@ -5,3 +5,4 @@ __pycache__/
 .vscode/
 CLAUDE.md
 results/cv_cache/
+report/

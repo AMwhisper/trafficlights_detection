@@ -6,3 +6,4 @@ __pycache__/
 CLAUDE.md
 results/cv_cache/
 report/
+scripts/_verify_out/
